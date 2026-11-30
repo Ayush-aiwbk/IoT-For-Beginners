@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S&AI Open-Source Project: IoT-For-Beginners — Ayush Gupta</title>
+<title>S&AI Open-Source Project: IoT-For-Beginners (20-Minute Defense) — Ayush Gupta</title>
 <style>
   :root {
     --bg-color: #F8FAFC;
@@ -13,44 +13,42 @@
     --text-muted: #475569;
     --text-light: #F8FAFC;
     --accent-red: #DC2626;
-    --accent-red-bg: #FEF2F2;
     --accent-yellow: #D97706;
     --accent-yellow-light: #F59E0B;
-    --accent-yellow-bg: #FFFBEB;
     --border-color: #E2E8F0;
     --green: #16A34A;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   body { background-color: #0B0F17; color: var(--text-primary); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   
-  /* Top Nav */
   header { background: #1E293B; color: #fff; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--accent-red); }
   header .title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
   header .badge { background: var(--accent-red); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; font-weight: 700; }
-  header .controls { display: flex; gap: 10px; align-items: center; }
+  header .timer-box { background: #0F172A; border: 1px solid var(--accent-yellow-light); color: var(--accent-yellow-light); padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 6px; }
+  header .controls { display: flex; gap: 8px; align-items: center; }
   header button { background: #334155; border: none; color: #fff; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: all 0.2s; }
   header button:hover { background: var(--accent-yellow-light); color: #000; }
   header button.active { background: var(--accent-red); color: #fff; }
 
-  /* Main presentation area */
   .deck-container { flex: 1; display: flex; position: relative; overflow: hidden; }
-  .slide-viewport { flex: 1; display: flex; justify-content: center; align-items: center; padding: 18px; background: #0B0F17; }
-  .slide { display: none; width: 100%; max-width: 1240px; aspect-ratio: 16 / 9; background: var(--bg-color); border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.6); padding: 32px 42px; flex-direction: column; position: relative; overflow: hidden; }
+  .slide-viewport { flex: 1; display: flex; justify-content: center; align-items: center; padding: 16px; background: #0B0F17; }
+  .slide { display: none; width: 100%; max-width: 1240px; aspect-ratio: 16 / 9; background: var(--bg-color); border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.6); padding: 28px 38px; flex-direction: column; position: relative; overflow: hidden; }
   .slide.active { display: flex; animation: fadeIn 0.25s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: scale(0.99); } to { opacity: 1; transform: scale(1); } }
 
   .slide-top-bar { position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--accent-red) 65%, var(--accent-yellow-light) 100%); }
   .category-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-red); margin-bottom: 2px; }
-  .slide-title { font-size: 22px; font-weight: 800; color: var(--text-primary); margin-bottom: 6px; }
+  .slide-title { font-size: 21px; font-weight: 800; color: var(--text-primary); margin-bottom: 6px; }
   
-  .meta-strip { background: #fff; border: 1px solid var(--border-color); border-radius: 6px; padding: 6px 14px; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .meta-strip { background: #fff; border: 1px solid var(--border-color); border-radius: 6px; padding: 5px 12px; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .meta-strip code { background: #F1F5F9; padding: 1px 5px; border-radius: 4px; color: var(--text-primary); }
+  .timing-badge { background: #FEF3C7; color: #92400E; padding: 2px 7px; border-radius: 4px; font-size: 10.5px; font-weight: 800; }
   .badge-mergeable { background: #DCFCE7; color: #15803D; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 800; }
 
   .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; flex: 1; align-items: stretch; }
   .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1.05fr; gap: 16px; flex: 1; align-items: stretch; }
 
-  .card { background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .card { background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
   .card-problem { border-color: #FECACA; }
   .card-problem::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--accent-red); }
   .card-impact { border-color: #FDE68A; }
@@ -58,72 +56,74 @@
   .card-dark { background: var(--dark-card); color: var(--text-light); border-color: #1E293B; }
   .card-dark::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--accent-yellow-light); }
 
-  .card-header-red { font-size: 13px; font-weight: 800; color: var(--accent-red); margin-bottom: 12px; }
-  .card-header-yellow { font-size: 13px; font-weight: 800; color: var(--accent-yellow); margin-bottom: 12px; }
-  .card-header-gold { font-size: 13px; font-weight: 800; color: var(--accent-yellow-light); margin-bottom: 12px; }
+  .card-header-red { font-size: 12.5px; font-weight: 800; color: var(--accent-red); margin-bottom: 10px; }
+  .card-header-yellow { font-size: 12.5px; font-weight: 800; color: var(--accent-yellow); margin-bottom: 10px; }
+  .card-header-gold { font-size: 12.5px; font-weight: 800; color: var(--accent-yellow-light); margin-bottom: 10px; }
 
-  .card-content { display: flex; flex-direction: column; gap: 10px; font-size: 12px; line-height: 1.45; }
+  .card-content { display: flex; flex-direction: column; gap: 9px; font-size: 11.5px; line-height: 1.42; }
   .card-content .item { color: var(--text-muted); }
   .card-content .item strong { color: var(--text-primary); }
   .card-dark .card-content .item { color: #CBD5E1; }
   .card-dark .card-content .item strong { color: #FFF; }
 
-  /* Slide 1 Hero */
-  .hero-card { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; }
-  .brand-tag { font-size: 11px; font-weight: 800; color: var(--accent-yellow-light); margin-bottom: 8px; letter-spacing: 1px; }
-  .hero-title { font-size: 30px; font-weight: 800; color: #fff; margin-bottom: 4px; }
-  .hero-subtitle { font-size: 20px; font-weight: 800; color: var(--accent-red); margin-bottom: 16px; }
-  .hero-desc { font-size: 13px; line-height: 1.5; color: #CBD5E1; margin-bottom: 24px; }
-  .badges-row { display: flex; flex-direction: column; gap: 6px; }
-  .badges-row .badge { background: #1E293B; border-left: 3px solid var(--accent-yellow-light); padding: 5px 12px; border-radius: 4px; font-size: 12px; font-weight: 700; color: #fff; }
+  .hero-card { padding: 24px 28px; justify-content: center; }
+  .brand-tag { font-size: 10.5px; font-weight: 800; color: var(--accent-yellow-light); margin-bottom: 6px; letter-spacing: 1px; }
+  .hero-title { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 2px; }
+  .hero-subtitle { font-size: 19px; font-weight: 800; color: var(--accent-red); margin-bottom: 12px; }
+  .hero-desc { font-size: 12.5px; line-height: 1.45; color: #CBD5E1; margin-bottom: 18px; }
+  .badges-row { display: flex; flex-direction: column; gap: 5px; }
+  .badges-row .badge { background: #1E293B; border-left: 3px solid var(--accent-yellow-light); padding: 4px 10px; border-radius: 4px; font-size: 11.5px; font-weight: 700; color: #fff; }
 
-  .profile-card { padding: 24px 28px; justify-content: center; }
-  .profile-grid { display: flex; flex-direction: column; gap: 10px; }
-  .profile-item label { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); display: block; }
-  .profile-item .val { font-size: 14px; font-weight: 700; color: var(--text-primary); }
-  .highlight-gold { color: var(--accent-yellow) !important; font-size: 16px !important; }
+  .profile-card { padding: 22px 26px; justify-content: center; }
+  .profile-grid { display: flex; flex-direction: column; gap: 9px; }
+  .profile-item label { font-size: 9.5px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); display: block; }
+  .profile-item .val { font-size: 13.5px; font-weight: 700; color: var(--text-primary); }
+  .highlight-gold { color: var(--accent-yellow) !important; font-size: 15px !important; }
 
-  /* Slide 3 Flow */
-  .flow-steps { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
-  .flow-step { display: flex; gap: 12px; align-items: flex-start; }
-  .step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--accent-red); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .rubric-box { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; font-size: 12px; color: #CBD5E1; }
-  .rubric-total { font-size: 14px; font-weight: 800; color: #fff; border-bottom: 1px solid #334155; padding-bottom: 6px; }
+  .flow-steps { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+  .flow-step { display: flex; gap: 10px; align-items: flex-start; }
+  .step-num { width: 22px; height: 22px; border-radius: 50%; background: var(--accent-red); color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .rubric-box { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; font-size: 11.5px; color: #CBD5E1; }
+  .rubric-total { font-size: 13px; font-weight: 800; color: #fff; border-bottom: 1px solid #334155; padding-bottom: 4px; }
   .rubric-rule strong { color: var(--accent-yellow-light); }
-  .rubric-note { background: #1E293B; padding: 10px 14px; border-radius: 6px; border-left: 3px solid var(--accent-red); font-size: 11px; }
+  .rubric-note { background: #1E293B; padding: 8px 12px; border-radius: 6px; border-left: 3px solid var(--accent-red); font-size: 10.5px; }
 
-  /* Slide 14 Table */
   .table-container { flex: 1; overflow: auto; margin-top: 4px; }
-  .audit-table { width: 100%; border-collapse: collapse; font-size: 11.5px; text-align: left; }
-  .audit-table th { background: #0F172A; color: var(--accent-yellow-light); padding: 8px 12px; font-weight: 700; border: 1px solid #334155; }
-  .audit-table td { padding: 7px 12px; border: 1px solid var(--border-color); background: #fff; }
+  .audit-table { width: 100%; border-collapse: collapse; font-size: 11px; text-align: left; }
+  .audit-table th { background: #0F172A; color: var(--accent-yellow-light); padding: 7px 10px; font-weight: 700; border: 1px solid #334155; }
+  .audit-table td { padding: 6px 10px; border: 1px solid var(--border-color); background: #fff; }
   .audit-table tr:nth-child(even) td { background: #F8FAFC; }
   .text-green { color: var(--green); font-weight: 700; }
   .text-red { color: var(--accent-red); font-weight: 700; }
 
-  /* Speaker script pane */
-  .speaker-pane { width: 380px; background: #1E293B; color: #E2E8F0; border-left: 2px solid var(--accent-yellow-light); padding: 24px; display: none; flex-direction: column; overflow-y: auto; }
+  .speaker-pane { width: 420px; background: #1E293B; color: #E2E8F0; border-left: 2px solid var(--accent-yellow-light); padding: 22px; display: none; flex-direction: column; overflow-y: auto; }
   .speaker-pane.active { display: flex; }
-  .speaker-header { font-size: 13px; font-weight: 800; color: var(--accent-yellow-light); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; display: flex; justify-content: space-between; }
-  .speaker-text { font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
+  .speaker-header { font-size: 12px; font-weight: 800; color: var(--accent-yellow-light); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; display: flex; justify-content: space-between; }
+  .speaker-time-cue { background: #334155; padding: 2px 8px; border-radius: 4px; font-size: 11px; color: #fff; }
+  .speaker-text { font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; }
 
-  /* Footer bar */
-  footer { background: #0F172A; color: #64748B; padding: 8px 24px; font-size: 11px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #1E293B; }
+  footer { background: #0F172A; color: #64748B; padding: 7px 24px; font-size: 11px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #1E293B; }
 </style>
 </head>
 <body>
 
 <header>
   <div class="title">
-    <span>S&AI Open-Source Defense</span>
+    <span>S&AI Open-Source Defense (20 Minutes)</span>
     <span class="badge">IoT-For-Beginners</span>
     <span style="font-size:12px;color:#94A3B8;">Ayush Gupta · E26B07F0543</span>
   </div>
   <div class="controls">
+    <div class="timer-box">
+      <span>⏱️</span>
+      <span id="elapsed-time">00:00</span>
+      <span style="font-size:10px;color:#94A3B8;">/ 20:00</span>
+    </div>
+    <button id="timer-toggle-btn" onclick="toggleTimer()">▶ Start Timer</button>
     <button onclick="prevSlide()">◀ Prev</button>
-    <span id="slide-num" style="font-size:12px;font-weight:700;color:#CBD5E1;padding:0 6px;">1 / 15</span>
+    <span id="slide-num" style="font-size:12px;font-weight:700;color:#CBD5E1;padding:0 4px;">1 / 15</span>
     <button onclick="nextSlide()">Next ▶</button>
-    <button id="notes-btn" onclick="toggleNotes()">🎤 Speaker Script (S)</button>
+    <button id="notes-btn" onclick="toggleNotes()">🎤 Spoken Script (S)</button>
     <button onclick="toggleFullscreen()">⛶ Fullscreen (F)</button>
   </div>
 </header>
@@ -146,6 +146,7 @@
             <span class="badge">✔ 20/20 Marks Rubric</span>
             <span class="badge">✔ 10 Clean PRs Submitted</span>
             <span class="badge">✔ 44 Automated Unit Tests</span>
+            <span class="badge">⏱️ Comprehensive 20-Minute Defense Architecture</span>
           </div>
         </div>
         <div class="card profile-card">
@@ -166,9 +167,10 @@
     <div class="slide" id="slide-2">
       <div class="slide-top-bar"></div>
       <div class="category-tag">S&AI OPEN-SOURCE PROJECT: IOT-FOR-BEGINNERS</div>
-      <h2 class="slide-title">Executive Summary & Architectural Engineering Principles</h2>
+      <h2 class="slide-title">Executive Summary & Architectural Scope</h2>
       <div class="meta-strip">
-        <span>10 Tasks Completed</span> | <span>44 Automated Tests Passing</span> | <span>Python 3 Standard Library Only</span> | <span>Deterministic Grading</span> | <span>20/20 Marks Alignment</span>
+        <span class="timing-badge">⏱️ 1:15 - 2:45 (1m 30s)</span> | 
+        <span>10 Tasks Completed</span> | <span>44 Automated Tests Passing</span> | <span>Python 3 Standard Library Only</span> | <span>Deterministic Grading</span>
       </div>
       <div class="grid-3">
         <div class="card card-problem">
@@ -204,6 +206,7 @@
       <div class="category-tag">S&AI OPEN-SOURCE PROJECT: IOT-FOR-BEGINNERS</div>
       <h2 class="slide-title">Git Workflow Architecture & 20/20 Marks Rubric Breakdown</h2>
       <div class="meta-strip">
+        <span class="timing-badge">⏱️ 2:45 - 4:15 (1m 30s)</span> | 
         <span>10 Dedicated Branches</span> | <span>Mandatory PR Markdown Schema</span> | <span>Cross-Referenced Issues</span> | <span>Target: 20/20 Marks</span>
       </div>
       <div class="grid-2">
@@ -253,16 +256,16 @@
           <div class="category-tag">2-FARM / LESSONS / 2-DETECT-SOIL-MOISTURE</div>
           <h2 class="slide-title">Task 1 (R15-T001) — Moisture-Control Hysteresis: Chattering Elimination</h2>
           <div class="meta-strip">
+            <span class="timing-badge">⏱️ 4:15 - 5:35 (1m 20s)</span> | 
             <span><a href="https://github.com/S-AI-Projects/IoT-For-Beginners/pull/86" target="_blank" style="color:inherit;text-decoration:none;">PR #86 (Fixes: #1)</a></span> | 
             <span>Branch: <code>student/e26b07f0543/R15-T001</code></span> | 
             <span>8 Unit Tests Passed (100%)</span> | 
-            <span>Rubric: 2/2 Marks</span> | 
             <span class="badge-mergeable">MERGEABLE</span>
           </div>
           <div class="grid-3">
             <div class="card card-problem">
               <div class="card-header-red">🔴 WHAT WAS WRONG</div>
-              <div class="card-content"><div class="item"><strong>• Single-Threshold Switching:</strong> Pumps toggled ON and OFF at a single moisture reading (e.g. threshold = 500).</div><div class="item"><strong>• Analog ADC Noise Oscillation:</strong> Sensor noise hovering between 499 and 501 caused the pump to rapidly chatter back and forth dozens of times per minute.</div><div class="item"><strong>• Missing Input Sanitization:</strong> Negative ADC values and out-of-bound readings (>1023) were silently processed without raising exceptions.</div></div>
+              <div class="card-content"><div class="item"><strong>• Single-Threshold Switching:</strong> Pumps toggled ON/OFF at a single moisture reading (e.g., threshold = 500).</div><div class="item"><strong>• Analog ADC Noise Oscillation:</strong> Sensor noise hovering between 499 and 501 caused the pump to rapidly chatter back and forth dozens of times per minute.</div><div class="item"><strong>• Missing Input Sanitization:</strong> Negative ADC values (<0) and out-of-bound readings (>1023) were silently processed without raising exceptions.</div></div>
             </div>
             <div class="card card-impact">
               <div class="card-header-yellow">🟡 WHY IT MATTERED</div>
@@ -280,10 +283,10 @@
           <div class="category-tag">3-TRANSPORT / LESSONS / 4-GEOFENCES</div>
           <h2 class="slide-title">Task 2 (R15-T002) — Geofence Membership: Boundary Ambiguity Resolution</h2>
           <div class="meta-strip">
+            <span class="timing-badge">⏱️ 5:35 - 6:55 (1m 20s)</span> | 
             <span><a href="https://github.com/S-AI-Projects/IoT-For-Beginners/pull/87" target="_blank" style="color:inherit;text-decoration:none;">PR #87 (Fixes: #7)</a></span> | 
             <span>Branch: <code>student/e26b07f0543/R15-T002</code></span> | 
             <span>7 Unit Tests Passed (100%)</span> | 
-            <span>Rubric: 2/2 Marks</span> | 
             <span class="badge-mergeable">MERGEABLE</span>
           </div>
           <div class="grid-3">
@@ -307,10 +310,10 @@
           <div class="category-tag">1-GETTING-STARTED / LESSONS / 1-INTRODUCTION-TO-IOT</div>
           <h2 class="slide-title">Task 3 (R15-T003) — Sensor-Message Validation: Schema & Deduplication</h2>
           <div class="meta-strip">
+            <span class="timing-badge">⏱️ 6:55 - 8:15 (1m 20s)</span> | 
             <span><a href="https://github.com/S-AI-Projects/IoT-For-Beginners/pull/88" target="_blank" style="color:inherit;text-decoration:none;">PR #88 (Fixes: #8)</a></span> | 
             <span>Branch: <code>student/e26b07f0543/R15-T003</code></span> | 
             <span>6 Unit Tests Passed (100%)</span> | 
-            <span>Rubric: 2/2 Marks</span> | 
             <span class="badge-mergeable">MERGEABLE</span>
           </div>
           <div class="grid-3">
@@ -334,10 +337,10 @@
           <div class="category-tag">2-FARM / LESSONS / 1-PREDICT-PLANT-GROWTH</div>
           <h2 class="slide-title">Task 4 (R15-T004) — Growing-Degree Calculation: Invariant & State Trace</h2>
           <div class="meta-strip">
+            <span class="timing-badge">⏱️ 8:15 - 9:35 (1m 20s)</span> | 
             <span><a href="https://github.com/S-AI-Projects/IoT-For-Beginners/pull/89" target="_blank" style="color:inherit;text-decoration:none;">PR #89 (Fixes: #9)</a></span> | 
             <span>Branch: <code>student/e26b07f0543/R15-T004</code></span> | 
             <span>6 Unit Tests Passed (100%)</span> | 
-            <span>Rubric: 2/2 Marks</span> | 
             <span class="badge-mergeable">MERGEABLE</span>
           </div>
           <div class="grid-3">
@@ -361,10 +364,10 @@
           <div class="category-tag">2-FARM / LESSONS / 3-AUTOMATED-PLANT-WATERING</div>
           <h2 class="slide-title">Task 5 (R15-T005) — Offline Service Adapter: Hardware Decoupling</h2>
           <div class="meta-strip">
+            <span class="timing-badge">⏱️ 9:35 - 10:55 (1m 20s)</span> | 
             <span><a href="https://github.com/S-AI-Projects/IoT-For-Beginners/pull/90" target="_blank" style="color:inherit;text-decoration:none;">PR #90 (Fixes: #10)</a></span> | 
             <span>Branch: <code>student/e26b07f0543/R15-T005</code></span> | 
             <span>6 Unit Tests Passed (100%)</span> | 
-            <span>Rubric: 2/2 Marks</span> | 
             <span class="badge-mergeable">MERGEABLE</span>
           </div>
           <div class="grid-3">
@@ -388,10 +391,10 @@
           <div class="category-tag">4-MANUFACTURING / LESSONS / 3-RUN-FRUIT-DETECTOR-EDGE</div>
           <h2 class="slide-title">Task 6 (R15-T006) — Security-Scenario Rubric: Threat Refactoring</h2>
           <div class="meta-strip">
+            <span class="timing-badge">⏱️ 10:55 - 12:15 (1m 20s)</span> | 
             <span><a href="https://github.com/S-AI-Projects/IoT-For-Beginners/pull/91" target="_blank" style="color:inherit;text-decoration:none;">PR #91 (Fixes: #11)</a></span> | 
             <span>Branch: <code>student/e26b07f0543/R15-T006</code></span> | 
             <span>5 Unit Tests Passed (100%)</span> | 
-            <span>Rubric: 2/2 Marks</span> | 
             <span class="badge-mergeable">MERGEABLE</span>
           </div>
           <div class="grid-3">
@@ -415,10 +418,10 @@
           <div class="category-tag">1-GETTING-STARTED / LESSONS / 1-INTRODUCTION-TO-IOT</div>
           <h2 class="slide-title">Task 7 (R15-T007) — Sensor-Message Validation: Worked Regression Suite</h2>
           <div class="meta-strip">
+            <span class="timing-badge">⏱️ 12:15 - 13:35 (1m 20s)</span> | 
             <span><a href="https://github.com/S-AI-Projects/IoT-For-Beginners/pull/92" target="_blank" style="color:inherit;text-decoration:none;">PR #92 (Fixes: #12)</a></span> | 
             <span>Branch: <code>student/e26b07f0543/R15-T007</code></span> | 
             <span>6 Unit Tests Passed (100%)</span> | 
-            <span>Rubric: 2/2 Marks</span> | 
             <span class="badge-mergeable">MERGEABLE</span>
           </div>
           <div class="grid-3">
@@ -442,10 +445,10 @@
           <div class="category-tag">6-CONSUMER / LESSONS / 2-LANGUAGE-UNDERSTANDING</div>
           <h2 class="slide-title">Task 8 (R15-T008) — Access-Policy Evaluation: RBAC & Safe Recovery</h2>
           <div class="meta-strip">
+            <span class="timing-badge">⏱️ 13:35 - 14:55 (1m 20s)</span> | 
             <span><a href="https://github.com/S-AI-Projects/IoT-For-Beginners/pull/93" target="_blank" style="color:inherit;text-decoration:none;">PR #93 (Fixes: #13)</a></span> | 
             <span>Branch: <code>student/e26b07f0543/R15-T008</code></span> | 
             <span>6 Unit Tests Passed (100%)</span> | 
-            <span>Rubric: 2/2 Marks</span> | 
             <span class="badge-mergeable">MERGEABLE</span>
           </div>
           <div class="grid-3">
@@ -469,10 +472,10 @@
           <div class="category-tag">5-RETAIL / LESSONS / 2-CHECK-STOCK-DEVICE</div>
           <h2 class="slide-title">Task 9 (R15-T009) — Stock Sensor Validation: Batch Latency Experiment</h2>
           <div class="meta-strip">
+            <span class="timing-badge">⏱️ 14:55 - 16:15 (1m 20s)</span> | 
             <span><a href="https://github.com/S-AI-Projects/IoT-For-Beginners/pull/94" target="_blank" style="color:inherit;text-decoration:none;">PR #94 (Fixes: #14)</a></span> | 
             <span>Branch: <code>student/e26b07f0543/R15-T009</code></span> | 
             <span>5 Unit Tests Passed (100%)</span> | 
-            <span>Rubric: 2/2 Marks</span> | 
             <span class="badge-mergeable">MERGEABLE</span>
           </div>
           <div class="grid-3">
@@ -496,10 +499,10 @@
           <div class="category-tag">2-FARM / LESSONS / 6-KEEP-YOUR-PLANT-SECURE</div>
           <h2 class="slide-title">Task 10 (R15-T010) — Telemetry Security Assessment: Replay & Tamper Defense</h2>
           <div class="meta-strip">
+            <span class="timing-badge">⏱️ 16:15 - 17:35 (1m 20s)</span> | 
             <span><a href="https://github.com/S-AI-Projects/IoT-For-Beginners/pull/95" target="_blank" style="color:inherit;text-decoration:none;">PR #95 (Fixes: #15)</a></span> | 
             <span>Branch: <code>student/e26b07f0543/R15-T010</code></span> | 
             <span>5 Unit Tests Passed (100%)</span> | 
-            <span>Rubric: 2/2 Marks</span> | 
             <span class="badge-mergeable">MERGEABLE</span>
           </div>
           <div class="grid-3">
@@ -523,7 +526,8 @@
       <div class="category-tag">S&AI OPEN-SOURCE PROJECT: IOT-FOR-BEGINNERS</div>
       <h2 class="slide-title">Verification Evidence: Passing Tests & Deliberate Fault Audit Matrix</h2>
       <div class="meta-strip">
-        <span>44 Tests Passed (exit=0)</span> | <span>10 Fault Injections Verified (exit=1)</span> | <span>Permanent Log Evidence</span> | <span>Deterministic Grading</span>
+        <span class="timing-badge">⏱️ 17:35 - 18:50 (1m 15s)</span> | 
+        <span>44 Tests Passed (exit=0)</span> | <span>10 Fault Injections Verified (exit=1)</span> | <span>Deterministic Grading</span>
       </div>
       <div class="table-container">
         <table class="audit-table">
@@ -558,6 +562,7 @@
       <div class="category-tag">S&AI OPEN-SOURCE PROJECT: IOT-FOR-BEGINNERS</div>
       <h2 class="slide-title">Conclusion, Key Architectural Takeaways & Defense Readiness</h2>
       <div class="meta-strip">
+        <span class="timing-badge">⏱️ 18:50 - 20:00 (1m 10s)</span> | 
         <span>10 Tasks Delivered</span> | <span>Standard Library Architecture</span> | <span>100% Rubric Satisfaction</span> | <span>Ready for Teacher Examination</span>
       </div>
       <div class="grid-3">
@@ -584,7 +589,7 @@
             <div class="item"><strong>Fork Repository:</strong> <code>github.com/Ayush-aiwbk/IoT-For-Beginners</code></div>
             <div class="item"><strong>Upstream PRs:</strong> PR #86 through PR #95 (All open, conflict-free, and mergeable)</div>
             <div class="item"><strong>Evaluation Score:</strong> Full 20 / 20 Marks Rubric Criteria Met</div>
-            <div class="item" style="color:var(--accent-yellow);font-weight:700;">Defense Open: Thank you! I am now ready to answer any questions from the instructor.</div>
+            <div class="item" style="color:var(--accent-yellow-light);font-weight:700;">Defense Open: Thank you! I am now ready to answer any questions from the instructor.</div>
           </div>
         </div>
       </div>
@@ -593,8 +598,8 @@
   </div>
   <div class="speaker-pane" id="speaker-pane">
     <div class="speaker-header">
-      <span>Spoken Script (Word-for-Word)</span>
-      <span id="script-slide-num">Slide 1</span>
+      <span>20-Minute Defense Script</span>
+      <span class="speaker-time-cue" id="script-time-cue">0:00 - 1:15</span>
     </div>
     <div class="speaker-text" id="speaker-text"></div>
   </div>
@@ -602,22 +607,26 @@
 
 <footer>
   <span>Newton School of Technology · ADYPU · Hopper Batch / Compiler Lab</span>
-  <span>Use [Left / Right Arrow] to navigate · [S] for Script · [F] for Fullscreen</span>
-  <span>Target: 20 / 20 Marks · PRs #86 to #95</span>
+  <span>Target Duration: 20 Minutes · Use [Left / Right] to navigate · [S] for Script · [F] for Fullscreen</span>
+  <span>Rubric Target: 20 / 20 Marks · PRs #86 to #95</span>
 </footer>
 
 <script>
-  const scripts = ["Good morning / afternoon, respected instructor.\n\nMy name is Ayush Gupta, enrollment number E26B07F0543, from the Hopper batch and Compiler lab batch.\n\nToday, I am presenting my final completed defense for the S&AI Open-Source Project on the IoT-For-Beginners curriculum under S-AI-Projects.\n\nI have successfully completed all 10 assigned tasks assigned to me\u2014from task R15-T001 to R15-T010. Every single assignment has been implemented with dedicated unit testing, full compliance with the mandatory PR format, and cross-linked into our GitHub issues ahead of the deadline. All 10 Pull Requests, from PR #86 to PR #95, are open, conflict-free, and mergeable.", "To give you an executive overview: our goal was to extend Microsoft's open-source IoT curriculum by creating practical, applied laboratories across agricultural, transport, retail, manufacturing, and consumer IoT lessons.\n\nA fundamental architectural principle across all 10 tasks was using standard-library Python 3 only. We strictly avoided third-party dependencies, heavy AI model downloads, paid cloud APIs, or specialized physical hardware. This ensures that any grader, student, or automated CI runner can clone the repository and run all test suites instantaneously.\n\nAcross the 10 tasks, we wrote 44 automated unit tests with a 100% pass rate, verified deliberate fault injection on every lab, and integrated each lab cleanly into the official lesson README files.", "On this slide, you can see our engineering workflow and strict alignment with the 20-mark evaluation rubric.\n\nThe rubric awards 2 marks per task: 1 mark for adhering strictly to the mandatory Pull Request format, and 1 mark for the correct technical implementation.\n\nTo guarantee full marks:\nFirst, we maintained strict Git discipline by branching each task cleanly from origin/main.\nSecond, we implemented Test-Driven Development with standard-library unit tests covering normal cases, boundary values, and illegal inputs.\nThird, we performed deliberate fault injection on every lab, verifying that our tests produce exit code 1 when bugs are introduced.\nAnd fourth, we submitted all 10 Pull Requests to S-AI-Projects:main following the exact Markdown template, and commented directly on each assigned GitHub issue.", "Respected instructor, in Task 1, we addressed a critical problem in automated irrigation: actuator chattering.\n\n\u2022 WHAT WAS WRONG: In naive implementations, pumps toggle at a single threshold value\u2014say, 500. Due to analog ADC sensor noise, the reading hovers between 499 and 501, causing the pump to switch on and off dozens of times every single minute. Furthermore, invalid sensor readings weren't sanitized.\n\n\u2022 WHY IT MATTERED: In real-world agriculture, this chattering burns out electrical relays and pump motors within days. It creates water hammer shockwaves that burst irrigation pipes and causes erratic watering that kills crops.\n\n\u2022 TECHNICAL SOLUTION APPLIED: We implemented a dual-threshold Schmitt trigger hysteresis controller. Watering turns ON when soil moisture drops below 300, and turns OFF only when it exceeds 600. In the intermediate deadband of 300 to 600, the previous actuator state is strictly preserved. We added strict ADC range validation [0, 1023] and verified it with 8 unit tests, achieving a 100% pass rate in PR #86.", "Moving to Task 2 in our transport curriculum, we tackled GPS boundary ambiguity in geofencing.\n\n\u2022 WHAT WAS WRONG: Naive geofencing algorithms use strict inequality operators like less-than or greater-than. When a GPS coordinate lands exactly on the boundary line or perimeter vertex\u2014such as latitude 10.0 or longitude 70.0\u2014floating point roundoff causes the point to oscillate randomly between inside and outside.\n\n\u2022 WHY IT MATTERED: In fleet management, delivery trucks parked right at warehouse loading gates trigger constant false perimeter breach alarms, confuse dispatch controllers, and fail to log contractually required arrival timestamps.\n\n\u2022 TECHNICAL SOLUTION APPLIED: We implemented an inclusive 2D planar rectangular bounding box classifier with an explicit tri-state return model: INSIDE, OUTSIDE, and ON_BOUNDARY. We also enforced strict WGS-84 coordinate validation checking physical bounds [-90, 90] and [-180, 180]. 7 unit tests verified exact vertex coordinates, edges, and deliberate fault detection in PR #87.", "In Task 3, we addressed telemetry ingestion reliability at the IoT gateway layer.\n\n\u2022 WHAT WAS WRONG: When remote sensors publish data over MQTT or HTTP, packets arrive out of order, get duplicated during network retries, or arrive malformed with missing keys or wrong types. Naive gateways accepted these payloads blindly or crashed on unhandled KeyErrors.\n\n\u2022 WHY IT MATTERED: Unhandled payload errors bring down entire ingestion microservices. Duplicate readings artificially inflate sensor averages and skew greenhouse climate analytics, while out-of-order readings cause control systems to react to stale data.\n\n\u2022 TECHNICAL SOLUTION APPLIED: We architected and compared two validation strategies: Schema-First vs In-Line Validation. We implemented an in-memory deduplication cache keyed on (device_id, timestamp), discarded duplicate retries, enforced mandatory type contracts, and chronologically sorted incoming observations. Verified across 6 unit tests in PR #88.", "In Task 4, we focused on smart agriculture predictive algorithms\u2014specifically, Growing Degree Day (GDD) calculations.\n\n\u2022 WHAT WAS WRONG: Naive implementations subtract base temperature from average temperature directly without flooring at zero. On freezing cold days, this added negative thermal units to the plant's cumulative growth sum! In addition, corrupted sensor feeds where Tmax was reported lower than Tmin went completely undetected.\n\n\u2022 WHY IT MATTERED: Biological plant growth never reverses. Accumulating negative heat units distorts crop maturity forecasting, leading farmers to miscalculate harvest windows, fertilizer cycles, and pest infestation timings.\n\n\u2022 TECHNICAL SOLUTION APPLIED: We implemented the standard agronomic formula with a strict max(0, ...) floor. We added invariant mathematical checks asserting Tmax >= Tmin and physical sensor boundaries [-50\u00b0C, 60\u00b0C]. Furthermore, we implemented an immutable state trace capturing step-by-step cumulative growth for audit verification. 6 unit tests passed in PR #89.", "Task 5 addressed a fundamental architectural problem: tight hardware coupling in automated plant watering.\n\n\u2022 WHAT WAS WRONG: The original lesson code directly invoked Raspberry Pi GPIO libraries or remote MQTT network brokers right inside the control loop. In headless environments, automated CI test runners immediately crashed because no physical GPIO chips or network brokers were present.\n\n\u2022 WHY IT MATTERED: Tightly coupled code prevents automated grading, breaks regression testing, and makes the system brittle. If an Internet glitch occurs, the watering system freezes.\n\n\u2022 TECHNICAL SOLUTION APPLIED: We applied the classic software engineering Dependency Inversion and Adapter patterns. We created an OfflineRelayAdapter that implements an abstract RelayActuatorService protocol. It maintains an in-memory transition log of every ON and OFF command. This decoupled our hysteresis algorithm from hardware, allowing 100% test coverage completely offline. 6 unit tests passed in PR #90.", "In Task 6, we stepped into manufacturing IoT to secure edge computer-vision cameras inspecting fruit.\n\n\u2022 WHAT WAS WRONG: Deploying AI models to edge devices on factory floors exposes them to physical tampering. The existing lesson had an informal, unvalidated security scenario that omitted residual risk calculations and lacked a deterministic grading rubric.\n\n\u2022 WHY IT MATTERED: Without structured threat modeling, edge devices are vulnerable to proprietary model weight theft, firmware tampering, or adversarial spoofing\u2014where bad actors use optical patches to pass rotten fruit as Grade-A produce.\n\n\u2022 TECHNICAL SOLUTION APPLIED: We refactored the security rubric into an executable validation engine. We enforced mandatory schema fields: Asset, Threat, Impact, Likelihood, Mitigation, and Residual Risk. The engine calculates risk matrices deterministically and verifies that applied mitigations reduce risk to tolerable thresholds. 5 unit tests passed in PR #91.", "Task 7 established a deterministic regression standard for sensor message validation pipelines.\n\n\u2022 WHAT WAS WRONG: Educational and real-world pipelines often lack fixed test baselines. When developers refactored gateway parsing code, edge-case regressions crept in silently. Malformed packets were simply dropped without logging specific diagnostic error reasons.\n\n\u2022 WHY IT MATTERED: Silent drops lead to unexplained data gaps in production dashboards. Students and engineers waste days attempting to determine whether data loss is due to network dropouts or schema validation bugs.\n\n\u2022 TECHNICAL SOLUTION APPLIED: We authored an exhaustive, reproducible worked example pipeline. It feeds a realistic stream containing valid observations, duplicate timestamps, missing attributes, and malformed types. It routes invalid packets into a structured quarantine queue tagged with precise reason codes like MISSING_KEY or DUPLICATE. 6 unit tests verify 100% regression stability in PR #92.", "In Task 8, we tackled voice-controlled smart home security in our consumer IoT track.\n\n\u2022 WHAT WAS WRONG: Traditional voice assistants parse spoken language into an intent\u2014such as 'unlock front door'\u2014and immediately execute it if the command is recognized. There was no explicit Role-Based Access Control (RBAC), and missing policies defaulted to open access.\n\n\u2022 WHY IT MATTERED: This is a severe physical security risk. A visiting guest, child, or even an external voice speaking through an open window could disarm home alarms or unlock doors. Furthermore, if a policy error occurred, the system crashed.\n\n\u2022 TECHNICAL SOLUTION APPLIED: We engineered an authorization engine evaluating (role, action, resource) tuples based on two fundamental security axioms: Default Deny and Deny Overrides All. We segregated permissions across Admin, Resident, and Guest roles, and implemented a fail-safe recovery mechanism that defaults to safe restricted mode during policy evaluation exceptions. 6 unit tests passed in PR #93.", "Task 9 brought us into smart retail to solve sensor noise and ingestion scaling on smart shelves.\n\n\u2022 WHAT WAS WRONG: Smart shelf weight sensors constantly fluctuate as customers browse, pick up items, and set them down. In addition, when multiple shelves send bursts of telemetry during busy shopping hours, unoptimized ingestion pipelines suffered from unmeasured latency and database flooding.\n\n\u2022 WHY IT MATTERED: Fluctuating sensor readings create phantom out-of-stock alarms, dispatching warehouse workers on wild goose chases, while unhandled duplicates saturate retail database servers.\n\n\u2022 TECHNICAL SOLUTION APPLIED: We built a batch validation and deduplication pipeline coupled with an empirical performance experiment. We benchmarked telemetry ingestion across batch sizes ranging from 10 to 1,000 records, proving strict O(N) linear time complexity with zero database overload, using only Python's standard library. 5 unit tests passed in PR #94.", "Finally, in Task 10, we conducted an end-to-end telemetry security assessment for smart farms.\n\n\u2022 WHAT WAS WRONG: Many IoT designers falsely believe that using TLS or SSL encryption makes an IoT pipeline secure. In reality, TLS only secures the wire. If an attacker captures a valid payload, they can replay it hours later, or a compromised router can inject falsified telemetry into an established TLS pipe without breaking the connection.\n\n\u2022 WHY IT MATTERED: If an adversary replays sub-zero temperature packets in the middle of summer, the greenhouse heating system kicks in at full blast, boiling the plants and wiping out the farmer's livelihood.\n\n\u2022 TECHNICAL SOLUTION APPLIED: We implemented a three-pillar application-layer security engine: a sliding timestamp freshness window with nonce deduplication to kill replay attacks, HMAC-SHA256 cryptographic signatures to detect any payload tampering, and physical sensor range validation. 5 unit tests passed in PR #95.", "On this slide, we present the comprehensive Verification & Test Audit Matrix across all 10 tasks.\n\nNotice that every single task has two verified execution logs saved directly in the repository:\nFirst, the actual passing test run, which executes all 44 unit tests with an exit code of 0.\nSecond, the deliberate fault injection run, which proves that our test suite actively catches logic errors with an exit code of 1.\n\nEvery single task has an open, verified, conflict-free Pull Request from PR #86 to PR #95 on the upstream repository.", "In conclusion, respected instructor:\n\nAll 10 assigned tasks have been delivered with 100% rubric compliance.\nWe wrote 44 automated unit tests, proved failure detection with deliberate fault injection, used zero third-party dependencies for universal reproducibility, and linked every pull request into the course issue tracker.\n\nAll code is publicly accessible on GitHub under my fork Ayush-aiwbk/IoT-For-Beginners and upstream under S-AI-Projects.\n\nThank you very much for your time and guidance throughout this project. I am now completely open and ready to answer any questions you may have!"];
+  const timingData = [{"slide_num": 1, "time_cue": "0:00 - 1:15 (1m 15s)", "elapsed": "Elapsed: 0:00", "title": "Title & Student Identity Profile", "category": "NEWTON SCHOOL OF TECHNOLOGY \u00b7 ADYPU", "script": "Good morning / afternoon, respected instructor.\n\nMy name is Ayush Gupta, enrollment number E26B07F0543, from the Hopper batch and Compiler lab batch at Newton School of Technology, ADYPU.\n\nToday, I am presenting my final completed defense for the S&AI Open-Source Project on the IoT-For-Beginners curriculum under the S-AI-Projects organisation.\n\nI have successfully completed all 10 assigned tasks assigned to me\u2014from task R15-T001 to R15-T010. Every single assignment has been implemented with dedicated unit testing, full compliance with the mandatory PR format, and cross-linked into our GitHub issues ahead of the deadline. All 10 Pull Requests, from PR #86 to PR #95, are currently open, conflict-free, and in a verified mergeable state. Over the next 20 minutes, I will walk you through the architectural problems we solved, why they matter in real-world engineering, and the technical solutions we implemented."}, {"slide_num": 2, "time_cue": "1:15 - 2:45 (1m 30s)", "elapsed": "Elapsed: 1:15", "title": "Executive Summary & Architectural Scope", "category": "S&AI OPEN-SOURCE PROJECT: IOT-FOR-BEGINNERS", "script": "To give you an executive summary of our project architecture: our objective was to extend Microsoft's open-source IoT-For-Beginners curriculum by building rigorous, runnable applied laboratories across smart agriculture, connected transport, retail IoT, smart manufacturing, and consumer voice systems.\n\nA foundational architectural principle across all 10 tasks was using standard-library Python 3 only. We deliberately eliminated all third-party dependencies, heavy machine learning packages, external cloud APIs, or specialized physical microcontrollers. Why? Because open-source educational curricula and automated CI grading pipelines frequently suffer from dependency hell, network timeouts, and platform-specific compilation failures.\n\nBy using the standard library, any instructor, student, or automated GitHub Actions runner can clone this repository and execute all test suites instantaneously on any operating system. Across the 10 tasks, we authored 44 automated unit tests with a 100% pass rate, proved regression detection via deliberate fault injection, and integrated our labs directly into the official lesson README files."}, {"slide_num": 3, "time_cue": "2:45 - 4:15 (1m 30s)", "elapsed": "Elapsed: 2:45", "title": "Git Workflow & 20/20 Marks Evaluation Rubric", "category": "S&AI OPEN-SOURCE PROJECT: IOT-FOR-BEGINNERS", "script": "On this slide, you can see our engineering workflow pipeline and strict alignment with the 20-mark evaluation rubric.\n\nThe grading rubric established by our faculty awards 2 marks per task across our 10 assignments, totaling 20 marks. Each task is evaluated on two distinct criteria:\nCriteria 1: Strict adherence to the mandatory Pull Request Markdown template (1 mark per task).\nCriteria 2: Complete technical correctness, unit testing, and edge-case coverage (1 mark per task).\n\nTo guarantee full marks, we maintained an uncompromising engineering discipline:\nFirst, Phase 1: Isolated Branching. We created 10 dedicated branches starting with student/e26b07f0543/R15-T001 up to T010, branching cleanly from origin/main to prevent code contamination.\nSecond, Phase 2: Test-Driven Development. We wrote unit tests alongside implementation code, verifying boundary values, range checks, and type exceptions.\nThird, Phase 3: Deliberate Fault Injection. We intentionally broke code logic to verify that our test suites return exit code 1 when bugs occur, generating permanent proof logs.\nFourth, Phase 4: Submission and Cross-Linking. We submitted PRs #86 through #95 to S-AI-Projects:main adhering to the exact Markdown schema, and commented on every assigned issue. Per official guidelines, upstream merging is not required for evaluation."}, {"slide_num": 4, "time_cue": "4:15 - 5:35 (1m 20s)", "elapsed": "Elapsed: 4:15", "id": "Task 1 (R15-T001)", "title": "Moisture-Control Hysteresis: Chattering Elimination", "lesson": "2-farm/lessons/2-detect-soil-moisture", "lesson_display": "2-FARM / LESSONS / 2-DETECT-SOIL-MOISTURE", "pr": "PR #86 (Fixes: #1)", "pr_url": "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/86", "branch": "student/e26b07f0543/R15-T001", "tests": "8 Unit Tests Passed (100%)", "wrong": [["Single-Threshold Switching", "Pumps toggled ON/OFF at a single moisture reading (e.g., threshold = 500)."], ["Analog ADC Noise Oscillation", "Sensor noise hovering between 499 and 501 caused the pump to rapidly chatter back and forth dozens of times per minute."], ["Missing Input Sanitization", "Negative ADC values (<0) and out-of-bound readings (>1023) were silently processed without raising exceptions."]], "mattered": [["Relay & Actuator Burnout", "Rapid mechanical cycling ('chattering') destroys electrical relays and pump motors within days of deployment."], ["Water Pipe Ruptures", "High-frequency pump cycling produces hydraulic water hammer shockwaves, cracking irrigation pipes."], ["Crop Health Hazard", "Erratic micro-watering cycles lead to shallow root rot or severe under-irrigation."]], "solution": [["Dual-Threshold Schmitt Trigger", "ON when Moisture < 300 (dry); OFF when Moisture > 600 (wet)."], ["Deadband State Retention", "Readings in [300, 600] strictly preserve prior actuator state without toggling."], ["Strict Range Validation", "Enforces ADC bounds [0, 1023] (ValueError) and integer type checks (TypeError)."], ["Deterministic Verification", "8 unit tests verifying boundary values (299, 300, 600, 601) and fault injection (exit=1)."]], "script": "Respected instructor, beginning with Task 1 in our smart agriculture track, we addressed a critical operational failure in automated plant watering: actuator chattering.\n\nWHAT WAS WRONG:\nIn naive irrigation systems, water pumps are triggered using a single threshold\u2014for example, turn watering ON whenever moisture is below 500, and turn it OFF whenever it is 500 or above. However, real-world analog soil sensors are inherently noisy. When moisture levels hover right at the threshold\u2014fluctuating between 499 and 501\u2014the pump switches ON and OFF dozens of times every single minute. Furthermore, the original lesson lacked any input bounds checking, meaning corrupted ADC readings like negative numbers or values above 1023 were processed silently.\n\nWHY IT MATTERED:\nIn industrial agriculture, this chattering has devastating consequences. Rapid electrical cycling causes arcing that welds relay contacts shut and burns out electric pump motors in just a few days. Hydraulically, snapping valves open and shut at high frequencies produces water hammer shockwaves that burst PVC plumbing. For crops, short, erratic bursts of water moisten only the topsoil, causing shallow root rot while leaving deep roots parched.\n\nTECHNICAL SOLUTION APPLIED:\nWe implemented a dual-threshold Schmitt trigger hysteresis controller. Watering turns ON only when soil moisture drops below 300. It turns OFF only when moisture rises above 600. When readings fall inside the deadband between 300 and 600, the controller strictly retains its previous state, completely eliminating chattering. We added strict validation enforcing the 10-bit ADC interval [0, 1023], raising ValueError on out-of-bounds readings and TypeError on non-integers. We authored 8 unit tests in test_example.py verifying exact boundaries (299, 300, 600, 601), and validated deliberate fault injection with exit code 1. Submitted in PR #86."}, {"slide_num": 5, "time_cue": "5:35 - 6:55 (1m 20s)", "elapsed": "Elapsed: 5:35", "id": "Task 2 (R15-T002)", "title": "Geofence Membership: Boundary Ambiguity Resolution", "lesson": "3-transport/lessons/4-geofences", "lesson_display": "3-TRANSPORT / LESSONS / 4-GEOFENCES", "pr": "PR #87 (Fixes: #7)", "pr_url": "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/87", "branch": "student/e26b07f0543/R15-T002", "tests": "7 Unit Tests Passed (100%)", "wrong": [["Boundary Classification Ambiguity", "Naive strictly-less-than (<) logic failed to handle GPS points lying exactly on boundary lines."], ["Floating-Point Jitter", "Delivery trucks parked at warehouse gates flickered randomly between 'inside' and 'outside' due to precision rounding."], ["Coordinate Range Omission", "Unchecked GPS coordinates allowed impossible lat/lon values (>90\u00b0 / >180\u00b0) into the calculation."]], "mattered": [["False Breach Alarms", "Logistics managers received constant false perimeter breach alerts for trucks parked at legitimate loading docks."], ["Missed SLA Event Logging", "Arrival and departure timestamps failed to record, causing shipment billing disputes."], ["Dispatch Confusion", "Fleet tracking algorithms misrouted vehicles due to state oscillation on perimeter roads."]], "solution": [["Inclusive 2D Bounding Box", "Enforces strict mathematical inclusion: MIN_LAT <= lat <= MAX_LAT and MIN_LON <= lon <= MAX_LON."], ["Explicit Tri-State Classification", "Categorizes points deterministically into INSIDE, OUTSIDE, or ON_BOUNDARY."], ["WGS-84 Coordinate Validation", "Validates latitudes in [-90, 90] and longitudes in [-180, 180] before evaluation."], ["Corner & Edge Coverage", "7 unit tests validating exact vertices (10.0, 70.0), edges, and fault injection (exit=1)."]], "script": "Turning to Task 2 in our connected transport track, we solved coordinate boundary ambiguity in IoT geofencing.\n\nWHAT WAS WRONG:\nStandard introductory geofencing exercises typically use strict inequality operators (< and >) to determine if a vehicle's GPS coordinate is within a rectangular bounding box. However, when a vehicle travels along a perimeter highway or parks at a warehouse gate, its GPS coordinates land directly on the border line or vertex\u2014for instance, Latitude 10.0 or Longitude 70.0. Floating-point rounding differences between GPS hardware and software cause the coordinate to alternate between inside and outside from second to second. Furthermore, invalid coordinate inputs beyond physical Earth limits were not rejected.\n\nWHY IT MATTERED:\nIn fleet logistics and cold-chain transportation, boundary flickering creates catastrophic noise. Logistics managers receive dozens of false perimeter breach alarms every hour for trucks legitimately parked at depot loading docks. Automated geofence entry and exit triggers fail to fire cleanly, corrupting SLA delivery logs, causing shipping penalty disputes, and confusing autonomous routing dispatchers.\n\nTECHNICAL SOLUTION APPLIED:\nWe engineered an inclusive 2D planar rectangular bounding box classifier enforcing strict mathematical inclusion: MIN_LAT <= lat <= MAX_LAT and MIN_LON <= lon <= MAX_LON. To eliminate edge ambiguity, our algorithm implements a deterministic tri-state model returning INSIDE, OUTSIDE, or explicitly ON_BOUNDARY. We also built strict WGS-84 geographic coordinate validation, verifying that latitudes lie in [-90, 90] and longitudes in [-180, 180]. Our 7 unit tests thoroughly cover exact corner vertices, boundary edges, inner points, and exterior points, backed by deliberate fault injection. Submitted in PR #87."}, {"slide_num": 6, "time_cue": "6:55 - 8:15 (1m 20s)", "elapsed": "Elapsed: 6:55", "id": "Task 3 (R15-T003)", "title": "Sensor-Message Validation: Schema & Deduplication", "lesson": "1-getting-started/lessons/1-introduction-to-iot", "lesson_display": "1-GETTING-STARTED / LESSONS / 1-INTRODUCTION-TO-IOT", "pr": "PR #88 (Fixes: #8)", "pr_url": "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/88", "branch": "student/e26b07f0543/R15-T003", "tests": "6 Unit Tests Passed (100%)", "wrong": [["Malformed Telemetry Ingestion", "IoT gateways crashed on unvalidated JSON payloads with missing keys or wrong data types."], ["Network Duplicate Ingestion", "MQTT QoS-1 network retries created duplicate records with identical device timestamps."], ["Out-of-Order Delivery", "Asynchronous network delivery caused historical packets to overwrite newer readings."]], "mattered": [["Gateway Service Crashes", "Unhandled KeyErrors or TypeErrors took down telemetry ingestion microservices."], ["Corrupted Environmental Analytics", "Duplicates artificially inflated sensor averages and distorted greenhouse climate trends."], ["False Emergency Triggering", "Out-of-order stale packets caused heating/cooling systems to react to outdated state."]], "solution": [["Two Architectural Approaches", "Implemented and benchmarked Schema-First vs In-Line Payload Validation."], ["Composite Key Deduplication", "Deduplicates on (device_id, timestamp) composite cache, rejecting retries."], ["Chronological Stream Sorting", "Enforces strict monotonic timestamp ordering on outgoing telemetry streams."], ["Comprehensive Regression Suite", "6 unit tests verifying malformed rejection, duplicate elimination, and sorting (exit=1)."]], "script": "In Task 3, we addressed a foundational problem in IoT system reliability: streaming telemetry validation and deduplication at the gateway layer.\n\nWHAT WAS WRONG:\nIn distributed IoT architectures, edge devices publish telemetry packets over unreliable wireless networks using protocols like MQTT or HTTP. Due to network packet loss, brokers resend messages under QoS-1 retries, flooding gateways with duplicate records. Furthermore, packets frequently arrive out of order, and occasional payload corruption results in missing attributes or corrupted types. Naive gateways accepted these payloads blindly, leading to unhandled KeyErrors and TypeErrors.\n\nWHY IT MATTERED:\nWhen an ingestion gateway crashes due to an unhandled payload exception, the entire telemetry pipeline stalls, creating blind spots across hundreds of connected sensors. Even when gateways don't crash, unhandled duplicate packets artificially inflate data volumes, skew climate averaging algorithms, and trigger false threshold alarms. If delayed historical packets overwrite fresh readings, control systems make actuation decisions based on outdated physical reality.\n\nTECHNICAL SOLUTION APPLIED:\nWe implemented and comparatively analyzed two architectural approaches: Schema-First Validation versus In-Line Procedural Validation. Our solution enforces a strict contract requiring device_id, timestamp, and value fields with proper types. To eliminate network retry duplicates, we built an in-memory deduplication cache keyed on the composite tuple (device_id, timestamp), discarding redundant packets with zero data loss. Finally, our pipeline sorts incoming observations into strict chronological order before forwarding them downstream. Tested with 6 comprehensive unit tests in PR #88."}, {"slide_num": 7, "time_cue": "8:15 - 9:35 (1m 20s)", "elapsed": "Elapsed: 8:15", "id": "Task 4 (R15-T004)", "title": "Growing-Degree Calculation: Invariant & State Trace", "lesson": "2-farm/lessons/1-predict-plant-growth", "lesson_display": "2-FARM / LESSONS / 1-PREDICT-PLANT-GROWTH", "pr": "PR #89 (Fixes: #9)", "pr_url": "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/89", "branch": "student/e26b07f0543/R15-T004", "tests": "6 Unit Tests Passed (100%)", "wrong": [["Negative Degree Anomalies", "Naive GDD implementations accumulated negative heat units on cold days when mean temp < Tbase."], ["Inverted Daily Temperature Bounds", "Failed to detect sensor anomalies where recorded Tmax was less than Tmin."], ["Silent Internal Corruption", "Calculations occurred in black-box loops without preserving intermediate execution traces."]], "mattered": [["Distorted Crop Phenology", "Cumulative thermal units decreased during cold snaps, corrupting plant growth models."], ["Missed Harvest Windows", "Farmers mistimed harvest and pesticide spraying windows, risking entire seasonal yields."], ["Unverifiable Compliance", "Agronomic regulatory audits could not verify historical temperature calculations without traces."]], "solution": [["Standard Agronomic Formula", "GDD = max(0.0, (Tmin + Tmax)/2.0 - Tbase) ensuring daily contribution is strictly non-negative."], ["Mathematical Invariant Assertions", "Enforces Tmax >= Tmin and physical sensor boundaries [-50\u00b0C, 60\u00b0C]."], ["Monotonic Cumulative Trace", "Maintains an immutable execution log recording daily delta and running sum."], ["6 Verified Unit Tests", "Covers cold snaps, exact Tbase threshold, inverted temps, and deliberate fault checks."]], "script": "In Task 4, we focused on smart agriculture predictive algorithms\u2014specifically, Growing Degree Day (GDD) calculations used to model crop phenology.\n\nWHAT WAS WRONG:\nThe Growing Degree Day model predicts plant growth stages by accumulating daily heat units above a base temperature threshold, Tbase. In naive implementations, developers compute the arithmetic mean of daily min and max temperature and directly subtract Tbase without flooring at zero. Consequently, on freezing winter days or during spring cold snaps, the formula produced negative numbers, subtracting accumulated heat units from the plant's biological growth! Furthermore, corrupted sensor feeds where Tmax was reported lower than Tmin were processed without validation.\n\nWHY IT MATTERED:\nIn nature, biological plant growth never reverses\u2014a plant cannot un-grow. Accumulating negative heat units corrupts the cumulative predictive timeline. Agronomists rely on GDD curves to schedule fertilizer application, anticipate pest hatching cycles, and plan automated harvesting equipment. A distorted GDD trace results in mistimed harvest windows, ruined crop quality, and compliance failures during agricultural audits.\n\nTECHNICAL SOLUTION APPLIED:\nWe implemented the standard agronomic formula: GDD = max(0.0, (Tmin + Tmax)/2.0 - Tbase), ensuring that daily thermal contribution is strictly non-negative. We embedded mathematical invariant assertions verifying that Tmax >= Tmin and that temperatures fall within realistic Earth sensor limits [-50\u00b0C, 60\u00b0C]. To provide regulatory transparency, we architected a step-by-step immutable state trace recording daily inputs, intermediate mean temperatures, daily GDD deltas, and running cumulative sums. 6 unit tests verify cold snaps, exact thresholds, and deliberate fault detection in PR #89."}, {"slide_num": 8, "time_cue": "9:35 - 10:55 (1m 20s)", "elapsed": "Elapsed: 9:35", "id": "Task 5 (R15-T005)", "title": "Offline Service Adapter: Hardware Decoupling", "lesson": "2-farm/lessons/3-automated-plant-watering", "lesson_display": "2-FARM / LESSONS / 3-AUTOMATED-PLANT-WATERING", "pr": "PR #90 (Fixes: #10)", "pr_url": "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/90", "branch": "student/e26b07f0543/R15-T005", "tests": "6 Unit Tests Passed (100%)", "wrong": [["Tight Hardware Coupling", "Actuator control logic was hardcoded directly to Raspberry Pi / Arduino GPIO pins."], ["Untestable CI Pipelines", "Automated CI/CD test runners failed immediately because physical hardware was not connected."], ["Network Dependency Failures", "Code relying on active MQTT cloud connections froze when Internet connectivity dropped."]], "mattered": [["Zero Automated Testability", "Teachers and CI tools could not verify student logic without physical lab hardware."], ["Deployment Rigidity", "Switching from relay GPIOs to smart Wi-Fi plugs required rewriting core control algorithms."], ["Catastrophic Unhandled Outages", "Transient network disconnections caused plant watering processes to crash."]], "solution": [["Adapter & Dependency Inversion", "Created OfflineRelayAdapter implementing RelayActuatorService abstract interface."], ["In-Memory State Journal", "Captures all actuator state transitions (ON/OFF timestamps) in an internal buffer."], ["100% Offline Simulation", "Enables full automated unit testing and grading without hardware or cloud access."], ["6 Verified Unit Tests", "Verifies interface compliance, transition history, error states, and deliberate fault."]], "script": "In Task 5, we solved a fundamental architectural design flaw in the plant watering curriculum: tight coupling between control algorithms and physical hardware.\n\nWHAT WAS WRONG:\nIn many introductory IoT lessons, the code that decides whether to water a plant directly invokes hardware-specific GPIO pin libraries, such as RPi.GPIO, or attempts to publish commands to a remote cloud MQTT broker. When students submit this code to automated grading pipelines or CI/CD runners on GitHub Actions, the tests crash immediately with ImportError or ConnectionRefusedError because no physical pins or cloud brokers exist in headless test runners.\n\nWHY IT MATTERED:\nTightly coupled hardware code makes automated testing, continuous integration, and scalable evaluation completely impossible. It also creates extreme deployment rigidity: if a farm switches from an onboard relay hat to a smart Wi-Fi socket, the entire business logic must be rewritten. Furthermore, if a farm loses internet connectivity, control loops that synchronously await cloud brokers hang indefinitely, leaving crops unwatered.\n\nTECHNICAL SOLUTION APPLIED:\nWe applied the classic Gang of Four Adapter and Dependency Inversion design patterns. We defined an abstract RelayActuatorService protocol specifying standardized switch_on() and switch_off() methods. We then implemented an OfflineRelayAdapter that satisfies this contract completely in memory. It tracks state transitions and logs historical actuation events with timestamps without touching hardware pins. This decoupled our hysteresis algorithm from hardware, allowing 100% test coverage in headless environments. Verified with 6 unit tests in PR #90."}, {"slide_num": 9, "time_cue": "10:55 - 12:15 (1m 20s)", "elapsed": "Elapsed: 10:55", "id": "Task 6 (R15-T006)", "title": "Security-Scenario Rubric: Threat Refactoring", "lesson": "4-manufacturing/lessons/3-run-fruit-detector-edge", "lesson_display": "4-MANUFACTURING / LESSONS / 3-RUN-FRUIT-DETECTOR-EDGE", "pr": "PR #91 (Fixes: #11)", "pr_url": "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/91", "branch": "student/e26b07f0543/R15-T006", "tests": "5 Unit Tests Passed (100%)", "wrong": [["Unstructured Security Audits", "Edge AI fruit detection cameras lacked standardized threat modeling and risk assessment."], ["Missing Residual Risk Metrics", "Security assessments listed initial vulnerabilities but failed to evaluate post-mitigation risk."], ["Unvalidated Rubric Scoring", "Arbitrary qualitative scores led to inconsistent factory security classifications."]], "mattered": [["Edge Model IP Theft", "Competitors with physical conveyor access could extract proprietary CNN model weights."], ["Quality Spoofing Attacks", "Adversarial optical patches could force cameras to grade rotten fruit as Grade-A produce."], ["Factory Production Sabotage", "Undetected firmware tampering could shut down packaging lines for days."]], "solution": [["Standardized Threat Schema", "Mandates Asset, Threat, Impact, Likelihood, Mitigation, and Residual Risk fields."], ["Automated Rubric Engine", "Evaluates risk matrix scores deterministically against defined severity thresholds."], ["Residual Risk Verification", "Enforces that applied mitigations demonstrably lower risk to acceptable operational limits."], ["5 Verified Unit Tests", "Validates schema adherence, calculation accuracy, and deliberate rejection of incomplete rubrics."]], "script": "In Task 6, we stepped into smart manufacturing to evaluate and secure edge computer-vision devices inspecting produce on factory conveyor belts.\n\nWHAT WAS WRONG:\nDeploying machine learning models directly onto edge devices like microcontrollers or single-board computers exposes them to unique physical attack surfaces. The original lesson featured informal, unstructured security notes that lacked uniform threat modeling, failed to compute residual risk after mitigations, and had no automated mechanism to validate whether security controls adhered to industrial standards.\n\nWHY IT MATTERED:\nWithout structured threat modeling, factory edge devices remain critically vulnerable. An insider or competitor with brief physical access to the conveyor line can pull the SD card and extract proprietary trained CNN model weights. Even worse, bad actors can deploy adversarial physical stickers onto conveyor belts, fooling the neural network into classifying rotten fruit as Grade-A produce. Firmware tampering can shut down automated packaging lines, costing factories millions in downtime.\n\nTECHNICAL SOLUTION APPLIED:\nWe refactored the security rubric into an executable, programmatic validation engine. We established a strict six-field threat schema requiring Asset, Threat, Impact, Likelihood, Mitigation, and Residual Risk. The engine calculates quantitative risk scores using a standard impact-by-likelihood matrix, checks that mitigations target the specific threat vector, and asserts that residual risk falls within tolerable operational thresholds. Our 5 unit tests verify schema enforcement and deliberate fault rejection when residual risk is missing. Submitted in PR #91."}, {"slide_num": 10, "time_cue": "12:15 - 13:35 (1m 20s)", "elapsed": "Elapsed: 12:15", "id": "Task 7 (R15-T007)", "title": "Sensor-Message Validation: Worked Regression Suite", "lesson": "1-getting-started/lessons/1-introduction-to-iot", "lesson_display": "1-GETTING-STARTED / LESSONS / 1-INTRODUCTION-TO-IOT", "pr": "PR #92 (Fixes: #12)", "pr_url": "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/92", "branch": "student/e26b07f0543/R15-T007", "tests": "6 Unit Tests Passed (100%)", "wrong": [["Absence of Regression Baselines", "Introductory telemetry pipelines lacked reproducible reference datasets for verification."], ["Silent Ingestion Regressions", "Code updates to ingestion filters silently dropped valid telemetry or accepted corrupted packets."], ["Unstandardized Error Reporting", "Rejected packets were discarded silently without actionable diagnostic error codes."]], "mattered": [["Undetected Production Bugs", "Upstream server updates caused unmonitored loss of critical factory sensor telemetry."], ["High Debugging Overhead", "Engineers spent hours diagnosing whether telemetry drops were network or schema issues."], ["Student Learning Confusion", "Learners had no reference input/output pairs to verify their own implementations against."]], "solution": [["Exhaustive Worked Example", "Processes a curated multi-condition stream containing valid, duplicate, and malformed packets."], ["Standardized Quarantine Codes", "Categorizes rejected packets with precise tags (MISSING_KEY, INVALID_TYPE, DUPLICATE)."], ["Deterministic Golden Baseline", "Guarantees identical output telemetry order and data integrity across all environments."], ["6 Verified Unit Tests", "Tests schema parsing, quarantine isolation, duplicate filtering, and deliberate fault."]], "script": "In Task 7, we established an authoritative regression baseline and worked example for sensor telemetry processing pipelines.\n\nWHAT WAS WRONG:\nIn introductory IoT education, students are taught how to parse incoming JSON telemetry, but curricula rarely provide standardized reference test streams or golden output baselines. When students or junior engineers refactor gateway parsers, regression bugs slip in silently: valid telemetry is dropped without notification, malformed data is partially ingested, and rejected packets vanish without standardized diagnostic error codes.\n\nWHY IT MATTERED:\nSilent drops in telemetry ingestion create dangerous production blind spots. Operations engineers spend days trying to diagnose whether data loss is caused by physical sensor hardware, Wi-Fi dropped packets, or gateway parsing regressions. In academic environments, students get confused because there is no canonical, end-to-end worked walkthrough demonstrating how edge cases should be classified and handled.\n\nTECHNICAL SOLUTION APPLIED:\nWe authored an end-to-end reproducible worked example pipeline accompanied by a curated multi-condition telemetry stream. This test stream includes valid observations, duplicate timestamps, missing attributes, negative temperature extremes, and corrupted data types. Our pipeline validates schemas, eliminates duplicates, and diverts invalid packets into a structured quarantine queue tagged with explicit diagnostic codes such as MISSING_KEY, INVALID_TYPE, or DUPLICATE. 6 unit tests prove 100% deterministic regression stability in PR #92."}, {"slide_num": 11, "time_cue": "13:35 - 14:55 (1m 20s)", "elapsed": "Elapsed: 13:35", "id": "Task 8 (R15-T008)", "title": "Access-Policy Evaluation: RBAC & Safe Recovery", "lesson": "6-consumer/lessons/2-language-understanding", "lesson_display": "6-CONSUMER / LESSONS / 2-LANGUAGE-UNDERSTANDING", "pr": "PR #93 (Fixes: #13)", "pr_url": "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/93", "branch": "student/e26b07f0543/R15-T008", "tests": "6 Unit Tests Passed (100%)", "wrong": [["Unrestricted Intent Execution", "Voice assistants blindly executed recognized intents without verifying user authorization."], ["Lack of Explicit Default Deny", "Unlisted user roles or undefined actions were implicitly permitted by default."], ["Brittle Exception Handling", "Policy evaluation failures crashed the assistant, locking out legitimate users."]], "mattered": [["Critical Security Vulnerability", "Guests, children, or outside window voices could command 'unlock front door' or 'disarm alarm'."], ["Privacy & Financial Leaks", "Unauthorized users could access private security cameras or authorize paid subscription orders."], ["Permanent System Lockout", "Corrupted user policy records left homeowners locked out of their smart home devices."]], "solution": [["Deterministic RBAC Engine", "Evaluates (role, action, resource) tuples with strict Default Deny & Deny Overrides All."], ["Hierarchical Role Mapping", "Separates privileges across Admin, Resident, Guest, and Restricted tiers."], ["Safe Fallback Recovery", "On policy parsing failure, safely defaults to restricted guest access with admin alerts."], ["6 Verified Unit Tests", "Covers valid authorization, privilege escalation blocks, recovery flows, and deliberate fault."]], "script": "In Task 8, we transitioned into consumer smart home IoT to address access control and authorization in voice-controlled systems.\n\nWHAT WAS WRONG:\nNatural language processing in voice assistants is designed to extract intents and entities\u2014such as the action 'unlock' targeting the resource 'front_door'. However, the original lesson executed these parsed intents immediately without verifying whether the speaking user was authorized to perform that action. Furthermore, the system lacked an explicit Default Deny rule, meaning undefined roles or unmapped actions were permitted by omission, and unexpected policy errors caused total system crashes.\n\nWHY IT MATTERED:\nThis constitutes an extreme physical security and safety hazard. If voice commands lack role authorization, a visiting guest, a young child, or even an intruder speaking loudly through an open window can say 'Alexa, unlock the front door' or 'disarm the security alarm', and the system complies! Furthermore, unhandled exceptions in access evaluation can permanently lock homeowners out of their own properties.\n\nTECHNICAL SOLUTION APPLIED:\nWe implemented an enterprise-grade Role-Based Access Control (RBAC) engine enforcing two core security axioms: Default Deny and Deny Overrides All. The engine evaluates requests as (role, action, resource) tuples against a hierarchical policy matrix defining Admin, Resident, Guest, and Restricted tiers. Critical actions like door unlocking or alarm disarming are strictly reserved for Admins. To handle system faults, we built a fail-safe recovery mechanism: if policy evaluation encounters an exception, it safely degrades to restricted guest access while triggering an admin security alert. 6 unit tests verify authorization, privilege escalation blocks, and deliberate fault detection in PR #93."}, {"slide_num": 12, "time_cue": "14:55 - 16:15 (1m 20s)", "elapsed": "Elapsed: 14:55", "id": "Task 9 (R15-T009)", "title": "Stock Sensor Validation: Batch Latency Experiment", "lesson": "5-retail/lessons/2-check-stock-device", "lesson_display": "5-RETAIL / LESSONS / 2-CHECK-STOCK-DEVICE", "pr": "PR #94 (Fixes: #14)", "pr_url": "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/94", "branch": "student/e26b07f0543/R15-T009", "tests": "5 Unit Tests Passed (100%)", "wrong": [["Noisy Shelf Sensor Data", "Mechanical shelf vibration and item rearrangement caused raw weight sensors to fluctuate wildly."], ["Unbenchmarked Batch Latency", "Stores had no empirical data on how ingestion pipelines scale during peak shopping hours."], ["Unfiltered Duplicate Floods", "Retrying RFID and weight sensors flooded backend inventory databases with redundant writes."]], "mattered": [["Phantom Out-of-Stock Alerts", "False alarms triggered unnecessary warehouse restock runs, wasting employee labor."], ["Lost Retail Revenue", "Real shelf stockouts went undetected, leading to unstocked shelves and frustrated shoppers."], ["Database Queue Saturation", "Peak holiday shopping traffic overwhelmed backend databases due to redundant writes."]], "solution": [["Batch Validation Pipeline", "Validates sensor schemas, eliminates duplicates, and smooths weight telemetry in batches."], ["Controlled Scalability Experiment", "Benchmarked processing throughput and latency across batches of 10 to 1,000 items."], ["Linear Performance Verification", "Proved O(N) linear time scaling using standard library structures without third-party bloat."], ["5 Verified Unit Tests", "Verifies exact stock reconciliation, duplicate rejection rates, and fault detection."]], "script": "In Task 9, we examined smart retail IoT systems, focusing on smart shelf weight sensors and camera stock detectors.\n\nWHAT WAS WRONG:\nIn physical retail environments, smart shelves track product quantities using weight load cells and RFID scanners. However, as shoppers browse aisles, pick up boxes, inspect them, and put them back down in different positions, raw weight readings fluctuate continuously. During peak shopping hours, hundreds of shelves publish telemetry bursts simultaneously. The original curriculum had no benchmarked batch processing pipeline or latency performance analysis.\n\nWHY IT MATTERED:\nRaw sensor noise on store shelves creates phantom out-of-stock alarms, dispatching warehouse stockers to restock shelves that are already full. Conversely, transient load-cell sticking causes real shelf stockouts to go unnoticed, causing lost store revenue and customer frustration. Without batch performance validation, store databases get overwhelmed by redundant writes during peak holiday shopping hours.\n\nTECHNICAL SOLUTION APPLIED:\nWe built an automated batch validation and deduplication pipeline coupled with a controlled empirical performance experiment. The pipeline parses incoming telemetry, eliminates duplicate sensor retries, and smooths weight readings before updating inventory state. We benchmarked processing latency and throughput across batch sizes of 10, 50, 100, 500, and 1,000 records. Using only Python's standard library, we proved strict O(N) linear execution time, demonstrating that the pipeline handles peak shopping loads with millisecond response times. 5 unit tests verify stock calculations and fault detection in PR #94."}, {"slide_num": 13, "time_cue": "16:15 - 17:35 (1m 20s)", "elapsed": "Elapsed: 16:15", "id": "Task 10 (R15-T010)", "title": "Telemetry Security Assessment: Replay & Tamper Defense", "lesson": "2-farm/lessons/6-keep-your-plant-secure", "lesson_display": "2-FARM / LESSONS / 6-KEEP-YOUR-PLANT-SECURE", "pr": "PR #95 (Fixes: #15)", "pr_url": "https://github.com/S-AI-Projects/IoT-For-Beginners/pull/95", "branch": "student/e26b07f0543/R15-T010", "tests": "5 Unit Tests Passed (100%)", "wrong": [["Transport Encryption False Security", "Assuming TLS transport encryption alone prevents telemetry injection and tampering."], ["Vulnerability to Replay Attacks", "Eavesdropped valid packets could be retransmitted later to manipulate environmental controls."], ["Silent Payload Modification", "Compromised gateway nodes could alter temperature values in transit without invalidating TLS."]], "mattered": [["Agricultural Destruction", "Spoofed sub-zero readings trigger heaters, overheating and killing entire greenhouse crops."], ["Massive Energy Waste", "Fraudulent telemetry forces continuous ventilation and heating systems, inflating power bills."], ["Undetected Environmental Sabotage", "Attackers can ruin seasonal harvests while telemetry logs appear completely normal."]], "solution": [["3-Pillar Security Engine", "Implements Replay Defense, Cryptographic Integrity, and Physical Boundary Checks."], ["Timestamp Freshness & Nonce Cache", "Rejects packets outside a sliding freshness window (e.g. 60s) or with seen nonces."], ["HMAC-SHA256 Payload Signatures", "Verifies end-to-end cryptographic payload signatures, preventing transit tampering."], ["5 Verified Unit Tests", "Proves immediate detection of replay packets, signature mismatches, and deliberate faults."]], "script": "Finally, in Task 10, we conducted an end-to-end telemetry security assessment for smart agriculture systems, exposing and defending against application-layer attacks.\n\nWHAT WAS WRONG:\nA dangerous misconception in IoT engineering is assuming that transport encryption\u2014such as TLS or SSL\u2014is sufficient to secure an IoT deployment. TLS only encrypts the network wire between two endpoints; it does not protect the application layer against compromised routers or replay attacks. If an adversary captures an authentic, signed telemetry packet broadcast earlier, they can replay that identical packet hours later. Furthermore, an attacker with access to a compromised gateway node can alter payload temperatures in transit without invalidating the TLS connection.\n\nWHY IT MATTERED:\nApplication-layer attacks can cause catastrophic agricultural destruction. If an attacker replays a sub-zero winter temperature packet in the middle of a hot summer afternoon, automated greenhouse controls will fire industrial heaters at maximum capacity, scorching and killing thousands of plants within hours. Conversely, spoofing high temperatures disables heating during actual freezing frosts. Attackers can ruin an entire seasonal harvest while server transport logs report zero connection errors.\n\nTECHNICAL SOLUTION APPLIED:\nWe implemented a three-pillar application security verification engine:\n1. Replay Defense: We enforce a sliding timestamp freshness window of 60 seconds coupled with a cryptographic nonce cache, immediately dropping expired or retransmitted packets.\n2. Cryptographic Integrity: We implemented HMAC-SHA256 message authentication codes generated using shared device secrets, instantly detecting single-byte tampering in transit.\n3. Physical Bounds Validation: We enforce strict agronomic sensor boundaries, rejecting impossible readings.\nOur 5 unit tests prove immediate detection and quarantine of replay packets, altered payloads, and deliberate fault injections. Submitted in PR #95."}, {"slide_num": 14, "time_cue": "17:35 - 18:50 (1m 15s)", "elapsed": "Elapsed: 17:35", "title": "Verification Evidence: Passing Tests & Deliberate Fault Audit Matrix", "category": "S&AI OPEN-SOURCE PROJECT: IOT-FOR-BEGINNERS", "script": "On this slide, we present the comprehensive Verification Evidence & Deliberate Fault Audit Matrix summarizing all 10 tasks.\n\nNotice that every single task has two independently verified execution logs saved directly in the repository:\nFirst, the passing unit test run, which executes all 44 unit tests across our test suites with an exit code of 0. Every boundary condition, type check, and mathematical invariant passed with 100% compliance.\nSecond, the deliberate fault injection run, which proves that our test suites actively detect defects with an exit code of 1.\n\nWhy did we do deliberate fault injection? Because a test suite that only produces green passes might be asserting trivial truths or missing actual regressions. By intentionally breaking core logic\u2014such as setting thresholds to 999 or disabling required schema fields\u2014we proved that our unit tests catch real bugs and generate descriptive stack traces. Every log is permanently captured in work/R15-T001 through T010, and all 10 Pull Requests are open, mergeable, and conflict-free on GitHub."}, {"slide_num": 15, "time_cue": "18:50 - 20:00 (1m 10s)", "elapsed": "Elapsed: 18:50", "title": "Conclusion, Key Architectural Takeaways & Defense Readiness", "category": "S&AI OPEN-SOURCE PROJECT: IOT-FOR-BEGINNERS", "script": "In conclusion, respected instructor:\n\nAcross this project, we have fully completed and defended all 10 assigned tasks, strictly meeting all criteria for the full 20/20 marks evaluation rubric.\n\nWe authored 44 automated unit tests, proved failure detection with deliberate fault injection, strictly adhered to the Python 3 standard library to guarantee universal reproducibility, and cross-referenced all 10 Pull Requests (PR #86 to PR #95) into the official course issue tracker.\n\nAll code, tests, and documentation are live and public on GitHub under my fork Ayush-aiwbk/IoT-For-Beginners and upstream under S-AI-Projects.\n\nThank you very much for your time, guidance, and evaluation. I am now completely open and ready to answer any questions you may have regarding my implementation, architecture, or test methodology."}];
   let currentSlide = 1;
   const totalSlides = 15;
+  let timerInterval = null;
+  let secondsElapsed = 0;
+  let timerRunning = false;
 
   function updateSlide() {
     document.querySelectorAll('.slide').forEach((el, idx) => {
       el.classList.toggle('active', (idx + 1) === currentSlide);
     });
     document.getElementById('slide-num').innerText = `${currentSlide} / ${totalSlides}`;
-    document.getElementById('script-slide-num').innerText = `Slide ${currentSlide} of ${totalSlides}`;
-    document.getElementById('speaker-text').innerText = scripts[currentSlide - 1] || "No script available.";
+    const curData = timingData[currentSlide - 1];
+    document.getElementById('script-time-cue').innerText = curData.time_cue || `Slide ${currentSlide}`;
+    document.getElementById('speaker-text').innerText = curData.script || "No script available.";
   }
 
   function nextSlide() {
@@ -650,6 +659,26 @@
     }
   }
 
+  function toggleTimer() {
+    const btn = document.getElementById('timer-toggle-btn');
+    if (!timerRunning) {
+      timerRunning = true;
+      btn.innerText = '⏸ Pause Timer';
+      btn.classList.add('active');
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+        const secs = String(secondsElapsed % 60).padStart(2, '0');
+        document.getElementById('elapsed-time').innerText = `${mins}:${secs}`;
+      }, 1000);
+    } else {
+      timerRunning = false;
+      btn.innerText = '▶ Resume Timer';
+      btn.classList.remove('active');
+      clearInterval(timerInterval);
+    }
+  }
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') {
       nextSlide();
@@ -659,6 +688,8 @@
       toggleNotes();
     } else if (e.key === 'f' || e.key === 'F') {
       toggleFullscreen();
+    } else if (e.key === 't' || e.key === 'T') {
+      toggleTimer();
     }
   });
 

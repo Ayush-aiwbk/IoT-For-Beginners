@@ -1,307 +1,346 @@
-# Complete Presentation Script & Defense Guide
-## S&AI Open-Source Project: IoT-For-Beginners
+# 20-Minute Master Presentation Script & Defense Guide
+## S&AI Open-Source Project: IoT-For-Beginners Curriculum
 **Student:** Ayush Gupta  
 **Enrollment ID:** `E26B07F0543` (Row #83 in the Official Allocation Sheet)  
 **Batch:** Hopper | **Lab Batch:** Compiler  
+**Academic Institution:** Newton School of Technology · ADYPU  
 **GitHub Account:** [`Ayush-aiwbk`](https://github.com/Ayush-aiwbk)  
 **Target Upstream Repository:** [`S-AI-Projects/IoT-For-Beginners`](https://github.com/S-AI-Projects/IoT-For-Beginners)  
 **Submitted Pull Requests:** PR #86 through PR #95 (All 10 Tasks Verified & Mergeable)  
 **Evaluation Target:** 20 / 20 Marks (10 Tasks × 2 Marks each)  
+**Total Planned Speaking Duration:** **20 Minutes 00 Seconds** (~3,200 Words @ 140–160 WPM)  
 
 ---
 
-### How to Use This Defense Guide
-This document contains the exact slide-by-slide word-for-word spoken transcript for your presentation to the teacher.
-For each task slide, it explicitly follows the requested engineering defense structure:
-1. **🔴 What Was Wrong:** The exact bug, architectural defect, or missing security control in the lesson.
-2. **🟡 Why It Mattered:** The real-world consequence, safety hazard, hardware burnout, or business failure.
-3. **⚙️ Technical Solution Applied:** How you engineered the fix using standard-library Python 3, verified unit tests, and opened the pull request.
+### Defense Presentation Strategy & Timing Roadmap
+This master defense guide provides your complete slide-by-slide word-for-word transcript. Each slide is budgeted with exact timestamps so you stay perfectly on schedule across 20 minutes:
+- **Slides 1–3 (0:00 – 4:15 | 4m 15s):** Identity, Curriculum Scope, Standard-Library Philosophy, and Git/Rubric Compliance.
+- **Slides 4–13 (4:15 – 17:35 | 13m 20s):** The 10 Applied Tasks (1m 20s each): Root Defect (What was wrong) -> System Risk (Why it mattered) -> Standard-Library Solution Applied.
+- **Slide 14 (17:35 – 18:50 | 1m 15s):** Verification Audit Matrix, 44 Unit Tests, and Deliberate Fault Injection Proof.
+- **Slide 15 (18:50 – 20:00 | 1m 10s):** Conclusion, Architectural Impact, and Opening for Instructor Q&A.
 
 ---
 
-### Slide 1: Title & Student Profile
-**Slide Title:** S&AI Open-Source Project: IoT-For-Beginners Curriculum  
-**Visuals:** Dark high-contrast hero card with student identity details and 10/10 task completion badges.
-
-#### What to Say:
-> "Good morning / afternoon, respected instructor.
+### Slide 01:  Title & Student Identity Profile
+**⏱️ Target Time:** `0:00 - 1:15 (1m 15s)` (Elapsed: 0:00)  
+#### Spoken Defense Transcript (Word-for-Word):
+> Good morning / afternoon, respected instructor.
 >
-> My name is **Ayush Gupta**, enrollment number **E26B07F0543**, from the Hopper batch and Compiler lab batch.
+> My name is Ayush Gupta, enrollment number E26B07F0543, from the Hopper batch and Compiler lab batch at Newton School of Technology, ADYPU.
 >
-> Today, I am presenting my final completed defense for the **S&AI Open-Source Project** on the **IoT-For-Beginners** curriculum under **S-AI-Projects**.
+> Today, I am presenting my final completed defense for the S&AI Open-Source Project on the IoT-For-Beginners curriculum under the S-AI-Projects organisation.
 >
-> I have successfully completed all **10 assigned tasks**—from task R15-T001 to R15-T010. Every single assignment has been implemented with dedicated unit testing, full compliance with the mandatory PR format, and cross-linked into our GitHub issues ahead of the deadline. All 10 Pull Requests, from PR #86 to PR #95, are open, conflict-free, and mergeable."
+> I have successfully completed all 10 assigned tasks assigned to me—from task R15-T001 to R15-T010. Every single assignment has been implemented with dedicated unit testing, full compliance with the mandatory PR format, and cross-linked into our GitHub issues ahead of the deadline. All 10 Pull Requests, from PR #86 to PR #95, are currently open, conflict-free, and in a verified mergeable state. Over the next 20 minutes, I will walk you through the architectural problems we solved, why they matter in real-world engineering, and the technical solutions we implemented.
 
 ---
 
-### Slide 2: Executive Summary & Project Architecture
-**Slide Title:** Executive Summary & Architectural Engineering Principles  
-**Visuals:** 3-pillar breakdown: What was wrong with the original curriculum, why it mattered, and the standard-library technical solution applied.
-
-#### What to Say:
-> "To give you an executive overview: our goal was to extend Microsoft's open-source IoT curriculum by creating practical, applied laboratories across agricultural, transport, retail, manufacturing, and consumer IoT lessons.
+### Slide 02:  Executive Summary & Architectural Scope
+**⏱️ Target Time:** `1:15 - 2:45 (1m 30s)` (Elapsed: 1:15)  
+#### Spoken Defense Transcript (Word-for-Word):
+> To give you an executive summary of our project architecture: our objective was to extend Microsoft's open-source IoT-For-Beginners curriculum by building rigorous, runnable applied laboratories across smart agriculture, connected transport, retail IoT, smart manufacturing, and consumer voice systems.
 >
-> A fundamental architectural principle across all 10 tasks was using **standard-library Python 3 only**. We strictly avoided third-party dependencies, heavy AI model downloads, paid cloud APIs, or specialized physical hardware. This ensures that any grader, student, or automated CI runner can clone the repository and run all test suites instantaneously.
+> A foundational architectural principle across all 10 tasks was using standard-library Python 3 only. We deliberately eliminated all third-party dependencies, heavy machine learning packages, external cloud APIs, or specialized physical microcontrollers. Why? Because open-source educational curricula and automated CI grading pipelines frequently suffer from dependency hell, network timeouts, and platform-specific compilation failures.
 >
-> Across the 10 tasks, we wrote **44 automated unit tests with a 100% pass rate**, verified deliberate fault injection on every lab, and integrated each lab cleanly into the official lesson README files."
+> By using the standard library, any instructor, student, or automated GitHub Actions runner can clone this repository and execute all test suites instantaneously on any operating system. Across the 10 tasks, we authored 44 automated unit tests with a 100% pass rate, proved regression detection via deliberate fault injection, and integrated our labs directly into the official lesson README files.
 
 ---
 
-### Slide 3: Git Workflow & 20/20 Marks Rubric Breakdown
-**Slide Title:** Git Workflow Architecture & 20/20 Marks Rubric Breakdown  
-**Visuals:** 4-Phase engineering pipeline (Branching, TDD, Fault Injection, PR submission) alongside the official rubric breakdown.
-
-#### What to Say:
-> "On this slide, you can see our engineering workflow and strict alignment with the 20-mark evaluation rubric.
+### Slide 03:  Git Workflow & 20/20 Marks Evaluation Rubric
+**⏱️ Target Time:** `2:45 - 4:15 (1m 30s)` (Elapsed: 2:45)  
+#### Spoken Defense Transcript (Word-for-Word):
+> On this slide, you can see our engineering workflow pipeline and strict alignment with the 20-mark evaluation rubric.
 >
-> The rubric awards 2 marks per task: 1 mark for adhering strictly to the mandatory Pull Request format, and 1 mark for the correct technical implementation.
+> The grading rubric established by our faculty awards 2 marks per task across our 10 assignments, totaling 20 marks. Each task is evaluated on two distinct criteria:
+Criteria 1: Strict adherence to the mandatory Pull Request Markdown template (1 mark per task).
+Criteria 2: Complete technical correctness, unit testing, and edge-case coverage (1 mark per task).
 >
-> To guarantee full marks:
-> First, we maintained strict Git discipline by branching each task cleanly from origin/main.
-> Second, we implemented Test-Driven Development with standard-library unit tests covering normal cases, boundary values, and illegal inputs.
-> Third, we performed deliberate fault injection on every lab, verifying that our tests produce exit code 1 when bugs are introduced.
-> And fourth, we submitted all 10 Pull Requests to S-AI-Projects:main following the exact Markdown template, and commented directly on each assigned GitHub issue."
+> To guarantee full marks, we maintained an uncompromising engineering discipline:
+First, Phase 1: Isolated Branching. We created 10 dedicated branches starting with student/e26b07f0543/R15-T001 up to T010, branching cleanly from origin/main to prevent code contamination.
+Second, Phase 2: Test-Driven Development. We wrote unit tests alongside implementation code, verifying boundary values, range checks, and type exceptions.
+Third, Phase 3: Deliberate Fault Injection. We intentionally broke code logic to verify that our test suites return exit code 1 when bugs occur, generating permanent proof logs.
+Fourth, Phase 4: Submission and Cross-Linking. We submitted PRs #86 through #95 to S-AI-Projects:main adhering to the exact Markdown schema, and commented on every assigned issue. Per official guidelines, upstream merging is not required for evaluation.
 
 ---
 
-### Slide 4: Task 1 (R15-T001) — Moisture-Control Hysteresis: Chattering Elimination
-**Curriculum Lesson:** `2-farm/lessons/2-detect-soil-moisture`  
-**Submitted Pull Request:** [PR #86 (Fixes: #1)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/86) · Branch: `student/e26b07f0543/R15-T001`  
-**Test Verification:** 8 Unit Tests Passed (100%) · Deliberate Fault Injection Verified (`exit=1`)  
+### Slide 04: Task 1 (R15-T001) Moisture-Control Hysteresis: Chattering Elimination
+**⏱️ Target Time:** `4:15 - 5:35 (1m 20s)` (Elapsed: 4:15)  
+**Lesson Path:** `2-farm/lessons/2-detect-soil-moisture`  
+**Pull Request:** [PR #86 (Fixes: #1)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/86) · Branch: `student/e26b07f0543/R15-T001`  
+**Test Verification:** 8 Unit Tests Passed (100%) · Fault Injection Verified (`exit=1`)  
 
-#### Three-Pillar Engineering Defense:
-1. **🔴 What Was Wrong:** Single-Threshold Switching — Pumps toggled ON and OFF at a single moisture reading (e.g. threshold = 500). (Sensor noise hovering between 499 and 501 caused the pump to rapidly chatter back and forth dozens of times per minute.)
-2. **🟡 Why It Mattered:** Relay & Actuator Burnout — Rapid mechanical cycling ('chattering') destroys electrical relays and pump motors within days of deployment. (High-frequency pump cycling produces hydraulic water hammer shockwaves, cracking irrigation pipes.)
-3. **⚙️ Technical Solution Applied:** Dual-Threshold Schmitt Trigger — ON when Moisture < 300 (dry); OFF when Moisture > 600 (wet). (Readings in [300, 600] strictly preserve prior actuator state without toggling.)  
+#### Three-Pillar Defense Framework:
+1. **🔴 What Was Wrong:** Single-Threshold Switching — Pumps toggled ON/OFF at a single moisture reading (e.g., threshold = 500).
+2. **🟡 Why It Mattered:** Relay & Actuator Burnout — Rapid mechanical cycling ('chattering') destroys electrical relays and pump motors within days of deployment.
+3. **⚙️ Technical Solution Applied:** Dual-Threshold Schmitt Trigger — ON when Moisture < 300 (dry); OFF when Moisture > 600 (wet).  
 
-#### What to Say (Word-for-Word):
-> Respected instructor, in Task 1, we addressed a critical problem in automated irrigation: actuator chattering.
+#### Spoken Defense Transcript (Word-for-Word):
+> Respected instructor, beginning with Task 1 in our smart agriculture track, we addressed a critical operational failure in automated plant watering: actuator chattering.
 >
-> • WHAT WAS WRONG: In naive implementations, pumps toggle at a single threshold value—say, 500. Due to analog ADC sensor noise, the reading hovers between 499 and 501, causing the pump to switch on and off dozens of times every single minute. Furthermore, invalid sensor readings weren't sanitized.
+> WHAT WAS WRONG:
+In naive irrigation systems, water pumps are triggered using a single threshold—for example, turn watering ON whenever moisture is below 500, and turn it OFF whenever it is 500 or above. However, real-world analog soil sensors are inherently noisy. When moisture levels hover right at the threshold—fluctuating between 499 and 501—the pump switches ON and OFF dozens of times every single minute. Furthermore, the original lesson lacked any input bounds checking, meaning corrupted ADC readings like negative numbers or values above 1023 were processed silently.
 >
-> • WHY IT MATTERED: In real-world agriculture, this chattering burns out electrical relays and pump motors within days. It creates water hammer shockwaves that burst irrigation pipes and causes erratic watering that kills crops.
+> WHY IT MATTERED:
+In industrial agriculture, this chattering has devastating consequences. Rapid electrical cycling causes arcing that welds relay contacts shut and burns out electric pump motors in just a few days. Hydraulically, snapping valves open and shut at high frequencies produces water hammer shockwaves that burst PVC plumbing. For crops, short, erratic bursts of water moisten only the topsoil, causing shallow root rot while leaving deep roots parched.
 >
-> • TECHNICAL SOLUTION APPLIED: We implemented a dual-threshold Schmitt trigger hysteresis controller. Watering turns ON when soil moisture drops below 300, and turns OFF only when it exceeds 600. In the intermediate deadband of 300 to 600, the previous actuator state is strictly preserved. We added strict ADC range validation [0, 1023] and verified it with 8 unit tests, achieving a 100% pass rate in PR #86.
+> TECHNICAL SOLUTION APPLIED:
+We implemented a dual-threshold Schmitt trigger hysteresis controller. Watering turns ON only when soil moisture drops below 300. It turns OFF only when moisture rises above 600. When readings fall inside the deadband between 300 and 600, the controller strictly retains its previous state, completely eliminating chattering. We added strict validation enforcing the 10-bit ADC interval [0, 1023], raising ValueError on out-of-bounds readings and TypeError on non-integers. We authored 8 unit tests in test_example.py verifying exact boundaries (299, 300, 600, 601), and validated deliberate fault injection with exit code 1. Submitted in PR #86.
 
 ---
 
-### Slide 5: Task 2 (R15-T002) — Geofence Membership: Boundary Ambiguity Resolution
-**Curriculum Lesson:** `3-transport/lessons/4-geofences`  
-**Submitted Pull Request:** [PR #87 (Fixes: #7)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/87) · Branch: `student/e26b07f0543/R15-T002`  
-**Test Verification:** 7 Unit Tests Passed (100%) · Deliberate Fault Injection Verified (`exit=1`)  
+### Slide 05: Task 2 (R15-T002) Geofence Membership: Boundary Ambiguity Resolution
+**⏱️ Target Time:** `5:35 - 6:55 (1m 20s)` (Elapsed: 5:35)  
+**Lesson Path:** `3-transport/lessons/4-geofences`  
+**Pull Request:** [PR #87 (Fixes: #7)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/87) · Branch: `student/e26b07f0543/R15-T002`  
+**Test Verification:** 7 Unit Tests Passed (100%) · Fault Injection Verified (`exit=1`)  
 
-#### Three-Pillar Engineering Defense:
-1. **🔴 What Was Wrong:** Boundary Classification Ambiguity — Naive strictly-less-than (<) logic failed to handle GPS points lying exactly on boundary lines. (Delivery trucks parked at warehouse gates flickered randomly between 'inside' and 'outside' due to precision rounding.)
-2. **🟡 Why It Mattered:** False Breach Alarms — Logistics managers received constant false perimeter breach alerts for trucks parked at legitimate loading docks. (Arrival and departure timestamps failed to record, causing shipment billing disputes.)
-3. **⚙️ Technical Solution Applied:** Inclusive 2D Bounding Box — Enforces strict mathematical inclusion: MIN_LAT <= lat <= MAX_LAT and MIN_LON <= lon <= MAX_LON. (Categorizes points deterministically into INSIDE, OUTSIDE, or ON_BOUNDARY.)  
+#### Three-Pillar Defense Framework:
+1. **🔴 What Was Wrong:** Boundary Classification Ambiguity — Naive strictly-less-than (<) logic failed to handle GPS points lying exactly on boundary lines.
+2. **🟡 Why It Mattered:** False Breach Alarms — Logistics managers received constant false perimeter breach alerts for trucks parked at legitimate loading docks.
+3. **⚙️ Technical Solution Applied:** Inclusive 2D Bounding Box — Enforces strict mathematical inclusion: MIN_LAT <= lat <= MAX_LAT and MIN_LON <= lon <= MAX_LON.  
 
-#### What to Say (Word-for-Word):
-> Moving to Task 2 in our transport curriculum, we tackled GPS boundary ambiguity in geofencing.
+#### Spoken Defense Transcript (Word-for-Word):
+> Turning to Task 2 in our connected transport track, we solved coordinate boundary ambiguity in IoT geofencing.
 >
-> • WHAT WAS WRONG: Naive geofencing algorithms use strict inequality operators like less-than or greater-than. When a GPS coordinate lands exactly on the boundary line or perimeter vertex—such as latitude 10.0 or longitude 70.0—floating point roundoff causes the point to oscillate randomly between inside and outside.
+> WHAT WAS WRONG:
+Standard introductory geofencing exercises typically use strict inequality operators (< and >) to determine if a vehicle's GPS coordinate is within a rectangular bounding box. However, when a vehicle travels along a perimeter highway or parks at a warehouse gate, its GPS coordinates land directly on the border line or vertex—for instance, Latitude 10.0 or Longitude 70.0. Floating-point rounding differences between GPS hardware and software cause the coordinate to alternate between inside and outside from second to second. Furthermore, invalid coordinate inputs beyond physical Earth limits were not rejected.
 >
-> • WHY IT MATTERED: In fleet management, delivery trucks parked right at warehouse loading gates trigger constant false perimeter breach alarms, confuse dispatch controllers, and fail to log contractually required arrival timestamps.
+> WHY IT MATTERED:
+In fleet logistics and cold-chain transportation, boundary flickering creates catastrophic noise. Logistics managers receive dozens of false perimeter breach alarms every hour for trucks legitimately parked at depot loading docks. Automated geofence entry and exit triggers fail to fire cleanly, corrupting SLA delivery logs, causing shipping penalty disputes, and confusing autonomous routing dispatchers.
 >
-> • TECHNICAL SOLUTION APPLIED: We implemented an inclusive 2D planar rectangular bounding box classifier with an explicit tri-state return model: INSIDE, OUTSIDE, and ON_BOUNDARY. We also enforced strict WGS-84 coordinate validation checking physical bounds [-90, 90] and [-180, 180]. 7 unit tests verified exact vertex coordinates, edges, and deliberate fault detection in PR #87.
+> TECHNICAL SOLUTION APPLIED:
+We engineered an inclusive 2D planar rectangular bounding box classifier enforcing strict mathematical inclusion: MIN_LAT <= lat <= MAX_LAT and MIN_LON <= lon <= MAX_LON. To eliminate edge ambiguity, our algorithm implements a deterministic tri-state model returning INSIDE, OUTSIDE, or explicitly ON_BOUNDARY. We also built strict WGS-84 geographic coordinate validation, verifying that latitudes lie in [-90, 90] and longitudes in [-180, 180]. Our 7 unit tests thoroughly cover exact corner vertices, boundary edges, inner points, and exterior points, backed by deliberate fault injection. Submitted in PR #87.
 
 ---
 
-### Slide 6: Task 3 (R15-T003) — Sensor-Message Validation: Schema & Deduplication
-**Curriculum Lesson:** `1-getting-started/lessons/1-introduction-to-iot`  
-**Submitted Pull Request:** [PR #88 (Fixes: #8)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/88) · Branch: `student/e26b07f0543/R15-T003`  
-**Test Verification:** 6 Unit Tests Passed (100%) · Deliberate Fault Injection Verified (`exit=1`)  
+### Slide 06: Task 3 (R15-T003) Sensor-Message Validation: Schema & Deduplication
+**⏱️ Target Time:** `6:55 - 8:15 (1m 20s)` (Elapsed: 6:55)  
+**Lesson Path:** `1-getting-started/lessons/1-introduction-to-iot`  
+**Pull Request:** [PR #88 (Fixes: #8)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/88) · Branch: `student/e26b07f0543/R15-T003`  
+**Test Verification:** 6 Unit Tests Passed (100%) · Fault Injection Verified (`exit=1`)  
 
-#### Three-Pillar Engineering Defense:
-1. **🔴 What Was Wrong:** Malformed Telemetry Ingestion — IoT gateways crashed on unvalidated JSON payloads with missing keys or wrong data types. (MQTT QoS-1 network retries created duplicate records with identical device timestamps.)
-2. **🟡 Why It Mattered:** Gateway Service Crashes — Unhandled KeyErrors or TypeErrors took down telemetry ingestion microservices. (Duplicates artificially inflated sensor averages and distorted greenhouse climate trends.)
-3. **⚙️ Technical Solution Applied:** Two Architectural Approaches — Implemented and benchmarked Schema-First vs In-Line Payload Validation. (Deduplicates on (device_id, timestamp) composite cache, rejecting retries.)  
+#### Three-Pillar Defense Framework:
+1. **🔴 What Was Wrong:** Malformed Telemetry Ingestion — IoT gateways crashed on unvalidated JSON payloads with missing keys or wrong data types.
+2. **🟡 Why It Mattered:** Gateway Service Crashes — Unhandled KeyErrors or TypeErrors took down telemetry ingestion microservices.
+3. **⚙️ Technical Solution Applied:** Two Architectural Approaches — Implemented and benchmarked Schema-First vs In-Line Payload Validation.  
 
-#### What to Say (Word-for-Word):
-> In Task 3, we addressed telemetry ingestion reliability at the IoT gateway layer.
+#### Spoken Defense Transcript (Word-for-Word):
+> In Task 3, we addressed a foundational problem in IoT system reliability: streaming telemetry validation and deduplication at the gateway layer.
 >
-> • WHAT WAS WRONG: When remote sensors publish data over MQTT or HTTP, packets arrive out of order, get duplicated during network retries, or arrive malformed with missing keys or wrong types. Naive gateways accepted these payloads blindly or crashed on unhandled KeyErrors.
+> WHAT WAS WRONG:
+In distributed IoT architectures, edge devices publish telemetry packets over unreliable wireless networks using protocols like MQTT or HTTP. Due to network packet loss, brokers resend messages under QoS-1 retries, flooding gateways with duplicate records. Furthermore, packets frequently arrive out of order, and occasional payload corruption results in missing attributes or corrupted types. Naive gateways accepted these payloads blindly, leading to unhandled KeyErrors and TypeErrors.
 >
-> • WHY IT MATTERED: Unhandled payload errors bring down entire ingestion microservices. Duplicate readings artificially inflate sensor averages and skew greenhouse climate analytics, while out-of-order readings cause control systems to react to stale data.
+> WHY IT MATTERED:
+When an ingestion gateway crashes due to an unhandled payload exception, the entire telemetry pipeline stalls, creating blind spots across hundreds of connected sensors. Even when gateways don't crash, unhandled duplicate packets artificially inflate data volumes, skew climate averaging algorithms, and trigger false threshold alarms. If delayed historical packets overwrite fresh readings, control systems make actuation decisions based on outdated physical reality.
 >
-> • TECHNICAL SOLUTION APPLIED: We architected and compared two validation strategies: Schema-First vs In-Line Validation. We implemented an in-memory deduplication cache keyed on (device_id, timestamp), discarded duplicate retries, enforced mandatory type contracts, and chronologically sorted incoming observations. Verified across 6 unit tests in PR #88.
+> TECHNICAL SOLUTION APPLIED:
+We implemented and comparatively analyzed two architectural approaches: Schema-First Validation versus In-Line Procedural Validation. Our solution enforces a strict contract requiring device_id, timestamp, and value fields with proper types. To eliminate network retry duplicates, we built an in-memory deduplication cache keyed on the composite tuple (device_id, timestamp), discarding redundant packets with zero data loss. Finally, our pipeline sorts incoming observations into strict chronological order before forwarding them downstream. Tested with 6 comprehensive unit tests in PR #88.
 
 ---
 
-### Slide 7: Task 4 (R15-T004) — Growing-Degree Calculation: Invariant & State Trace
-**Curriculum Lesson:** `2-farm/lessons/1-predict-plant-growth`  
-**Submitted Pull Request:** [PR #89 (Fixes: #9)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/89) · Branch: `student/e26b07f0543/R15-T004`  
-**Test Verification:** 6 Unit Tests Passed (100%) · Deliberate Fault Injection Verified (`exit=1`)  
+### Slide 07: Task 4 (R15-T004) Growing-Degree Calculation: Invariant & State Trace
+**⏱️ Target Time:** `8:15 - 9:35 (1m 20s)` (Elapsed: 8:15)  
+**Lesson Path:** `2-farm/lessons/1-predict-plant-growth`  
+**Pull Request:** [PR #89 (Fixes: #9)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/89) · Branch: `student/e26b07f0543/R15-T004`  
+**Test Verification:** 6 Unit Tests Passed (100%) · Fault Injection Verified (`exit=1`)  
 
-#### Three-Pillar Engineering Defense:
-1. **🔴 What Was Wrong:** Negative Degree Anomalies — Naive GDD implementations accumulated negative heat units on cold days when mean temp < Tbase. (Failed to detect sensor anomalies where recorded Tmax was less than Tmin.)
-2. **🟡 Why It Mattered:** Distorted Crop Phenology — Cumulative thermal units decreased during cold snaps, corrupting plant growth models. (Farmers mistimed harvest and pesticide spraying windows, risking entire seasonal yields.)
-3. **⚙️ Technical Solution Applied:** Standard Agronomic Formula — GDD = max(0.0, (Tmin + Tmax)/2.0 - Tbase) ensuring daily contribution is strictly non-negative. (Enforces Tmax >= Tmin and physical sensor boundaries [-50°C, 60°C].)  
+#### Three-Pillar Defense Framework:
+1. **🔴 What Was Wrong:** Negative Degree Anomalies — Naive GDD implementations accumulated negative heat units on cold days when mean temp < Tbase.
+2. **🟡 Why It Mattered:** Distorted Crop Phenology — Cumulative thermal units decreased during cold snaps, corrupting plant growth models.
+3. **⚙️ Technical Solution Applied:** Standard Agronomic Formula — GDD = max(0.0, (Tmin + Tmax)/2.0 - Tbase) ensuring daily contribution is strictly non-negative.  
 
-#### What to Say (Word-for-Word):
-> In Task 4, we focused on smart agriculture predictive algorithms—specifically, Growing Degree Day (GDD) calculations.
+#### Spoken Defense Transcript (Word-for-Word):
+> In Task 4, we focused on smart agriculture predictive algorithms—specifically, Growing Degree Day (GDD) calculations used to model crop phenology.
 >
-> • WHAT WAS WRONG: Naive implementations subtract base temperature from average temperature directly without flooring at zero. On freezing cold days, this added negative thermal units to the plant's cumulative growth sum! In addition, corrupted sensor feeds where Tmax was reported lower than Tmin went completely undetected.
+> WHAT WAS WRONG:
+The Growing Degree Day model predicts plant growth stages by accumulating daily heat units above a base temperature threshold, Tbase. In naive implementations, developers compute the arithmetic mean of daily min and max temperature and directly subtract Tbase without flooring at zero. Consequently, on freezing winter days or during spring cold snaps, the formula produced negative numbers, subtracting accumulated heat units from the plant's biological growth! Furthermore, corrupted sensor feeds where Tmax was reported lower than Tmin were processed without validation.
 >
-> • WHY IT MATTERED: Biological plant growth never reverses. Accumulating negative heat units distorts crop maturity forecasting, leading farmers to miscalculate harvest windows, fertilizer cycles, and pest infestation timings.
+> WHY IT MATTERED:
+In nature, biological plant growth never reverses—a plant cannot un-grow. Accumulating negative heat units corrupts the cumulative predictive timeline. Agronomists rely on GDD curves to schedule fertilizer application, anticipate pest hatching cycles, and plan automated harvesting equipment. A distorted GDD trace results in mistimed harvest windows, ruined crop quality, and compliance failures during agricultural audits.
 >
-> • TECHNICAL SOLUTION APPLIED: We implemented the standard agronomic formula with a strict max(0, ...) floor. We added invariant mathematical checks asserting Tmax >= Tmin and physical sensor boundaries [-50°C, 60°C]. Furthermore, we implemented an immutable state trace capturing step-by-step cumulative growth for audit verification. 6 unit tests passed in PR #89.
+> TECHNICAL SOLUTION APPLIED:
+We implemented the standard agronomic formula: GDD = max(0.0, (Tmin + Tmax)/2.0 - Tbase), ensuring that daily thermal contribution is strictly non-negative. We embedded mathematical invariant assertions verifying that Tmax >= Tmin and that temperatures fall within realistic Earth sensor limits [-50°C, 60°C]. To provide regulatory transparency, we architected a step-by-step immutable state trace recording daily inputs, intermediate mean temperatures, daily GDD deltas, and running cumulative sums. 6 unit tests verify cold snaps, exact thresholds, and deliberate fault detection in PR #89.
 
 ---
 
-### Slide 8: Task 5 (R15-T005) — Offline Service Adapter: Hardware Decoupling
-**Curriculum Lesson:** `2-farm/lessons/3-automated-plant-watering`  
-**Submitted Pull Request:** [PR #90 (Fixes: #10)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/90) · Branch: `student/e26b07f0543/R15-T005`  
-**Test Verification:** 6 Unit Tests Passed (100%) · Deliberate Fault Injection Verified (`exit=1`)  
+### Slide 08: Task 5 (R15-T005) Offline Service Adapter: Hardware Decoupling
+**⏱️ Target Time:** `9:35 - 10:55 (1m 20s)` (Elapsed: 9:35)  
+**Lesson Path:** `2-farm/lessons/3-automated-plant-watering`  
+**Pull Request:** [PR #90 (Fixes: #10)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/90) · Branch: `student/e26b07f0543/R15-T005`  
+**Test Verification:** 6 Unit Tests Passed (100%) · Fault Injection Verified (`exit=1`)  
 
-#### Three-Pillar Engineering Defense:
-1. **🔴 What Was Wrong:** Tight Hardware Coupling — Actuator control logic was hardcoded directly to Raspberry Pi / Arduino GPIO pins. (Automated CI/CD test runners failed immediately because physical hardware was not connected.)
-2. **🟡 Why It Mattered:** Zero Automated Testability — Teachers and CI tools could not verify student logic without physical lab hardware. (Switching from relay GPIOs to smart Wi-Fi plugs required rewriting core control algorithms.)
-3. **⚙️ Technical Solution Applied:** Adapter & Dependency Inversion — Created OfflineRelayAdapter implementing RelayActuatorService abstract interface. (Captures all actuator state transitions (ON/OFF timestamps) in an internal buffer.)  
+#### Three-Pillar Defense Framework:
+1. **🔴 What Was Wrong:** Tight Hardware Coupling — Actuator control logic was hardcoded directly to Raspberry Pi / Arduino GPIO pins.
+2. **🟡 Why It Mattered:** Zero Automated Testability — Teachers and CI tools could not verify student logic without physical lab hardware.
+3. **⚙️ Technical Solution Applied:** Adapter & Dependency Inversion — Created OfflineRelayAdapter implementing RelayActuatorService abstract interface.  
 
-#### What to Say (Word-for-Word):
-> Task 5 addressed a fundamental architectural problem: tight hardware coupling in automated plant watering.
+#### Spoken Defense Transcript (Word-for-Word):
+> In Task 5, we solved a fundamental architectural design flaw in the plant watering curriculum: tight coupling between control algorithms and physical hardware.
 >
-> • WHAT WAS WRONG: The original lesson code directly invoked Raspberry Pi GPIO libraries or remote MQTT network brokers right inside the control loop. In headless environments, automated CI test runners immediately crashed because no physical GPIO chips or network brokers were present.
+> WHAT WAS WRONG:
+In many introductory IoT lessons, the code that decides whether to water a plant directly invokes hardware-specific GPIO pin libraries, such as RPi.GPIO, or attempts to publish commands to a remote cloud MQTT broker. When students submit this code to automated grading pipelines or CI/CD runners on GitHub Actions, the tests crash immediately with ImportError or ConnectionRefusedError because no physical pins or cloud brokers exist in headless test runners.
 >
-> • WHY IT MATTERED: Tightly coupled code prevents automated grading, breaks regression testing, and makes the system brittle. If an Internet glitch occurs, the watering system freezes.
+> WHY IT MATTERED:
+Tightly coupled hardware code makes automated testing, continuous integration, and scalable evaluation completely impossible. It also creates extreme deployment rigidity: if a farm switches from an onboard relay hat to a smart Wi-Fi socket, the entire business logic must be rewritten. Furthermore, if a farm loses internet connectivity, control loops that synchronously await cloud brokers hang indefinitely, leaving crops unwatered.
 >
-> • TECHNICAL SOLUTION APPLIED: We applied the classic software engineering Dependency Inversion and Adapter patterns. We created an OfflineRelayAdapter that implements an abstract RelayActuatorService protocol. It maintains an in-memory transition log of every ON and OFF command. This decoupled our hysteresis algorithm from hardware, allowing 100% test coverage completely offline. 6 unit tests passed in PR #90.
+> TECHNICAL SOLUTION APPLIED:
+We applied the classic Gang of Four Adapter and Dependency Inversion design patterns. We defined an abstract RelayActuatorService protocol specifying standardized switch_on() and switch_off() methods. We then implemented an OfflineRelayAdapter that satisfies this contract completely in memory. It tracks state transitions and logs historical actuation events with timestamps without touching hardware pins. This decoupled our hysteresis algorithm from hardware, allowing 100% test coverage in headless environments. Verified with 6 unit tests in PR #90.
 
 ---
 
-### Slide 9: Task 6 (R15-T006) — Security-Scenario Rubric: Threat Refactoring
-**Curriculum Lesson:** `4-manufacturing/lessons/3-run-fruit-detector-edge`  
-**Submitted Pull Request:** [PR #91 (Fixes: #11)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/91) · Branch: `student/e26b07f0543/R15-T006`  
-**Test Verification:** 5 Unit Tests Passed (100%) · Deliberate Fault Injection Verified (`exit=1`)  
+### Slide 09: Task 6 (R15-T006) Security-Scenario Rubric: Threat Refactoring
+**⏱️ Target Time:** `10:55 - 12:15 (1m 20s)` (Elapsed: 10:55)  
+**Lesson Path:** `4-manufacturing/lessons/3-run-fruit-detector-edge`  
+**Pull Request:** [PR #91 (Fixes: #11)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/91) · Branch: `student/e26b07f0543/R15-T006`  
+**Test Verification:** 5 Unit Tests Passed (100%) · Fault Injection Verified (`exit=1`)  
 
-#### Three-Pillar Engineering Defense:
-1. **🔴 What Was Wrong:** Unstructured Security Audits — Edge AI fruit detection cameras lacked standardized threat modeling and risk assessment. (Security assessments listed initial vulnerabilities but failed to evaluate post-mitigation risk.)
-2. **🟡 Why It Mattered:** Edge Model IP Theft — Competitors with physical conveyor access could extract proprietary CNN model weights. (Adversarial optical patches could force cameras to grade rotten fruit as Grade-A produce.)
-3. **⚙️ Technical Solution Applied:** Standardized Threat Schema — Mandates Asset, Threat, Impact, Likelihood, Mitigation, and Residual Risk fields. (Evaluates risk matrix scores deterministically against defined severity thresholds.)  
+#### Three-Pillar Defense Framework:
+1. **🔴 What Was Wrong:** Unstructured Security Audits — Edge AI fruit detection cameras lacked standardized threat modeling and risk assessment.
+2. **🟡 Why It Mattered:** Edge Model IP Theft — Competitors with physical conveyor access could extract proprietary CNN model weights.
+3. **⚙️ Technical Solution Applied:** Standardized Threat Schema — Mandates Asset, Threat, Impact, Likelihood, Mitigation, and Residual Risk fields.  
 
-#### What to Say (Word-for-Word):
-> In Task 6, we stepped into manufacturing IoT to secure edge computer-vision cameras inspecting fruit.
+#### Spoken Defense Transcript (Word-for-Word):
+> In Task 6, we stepped into smart manufacturing to evaluate and secure edge computer-vision devices inspecting produce on factory conveyor belts.
 >
-> • WHAT WAS WRONG: Deploying AI models to edge devices on factory floors exposes them to physical tampering. The existing lesson had an informal, unvalidated security scenario that omitted residual risk calculations and lacked a deterministic grading rubric.
+> WHAT WAS WRONG:
+Deploying machine learning models directly onto edge devices like microcontrollers or single-board computers exposes them to unique physical attack surfaces. The original lesson featured informal, unstructured security notes that lacked uniform threat modeling, failed to compute residual risk after mitigations, and had no automated mechanism to validate whether security controls adhered to industrial standards.
 >
-> • WHY IT MATTERED: Without structured threat modeling, edge devices are vulnerable to proprietary model weight theft, firmware tampering, or adversarial spoofing—where bad actors use optical patches to pass rotten fruit as Grade-A produce.
+> WHY IT MATTERED:
+Without structured threat modeling, factory edge devices remain critically vulnerable. An insider or competitor with brief physical access to the conveyor line can pull the SD card and extract proprietary trained CNN model weights. Even worse, bad actors can deploy adversarial physical stickers onto conveyor belts, fooling the neural network into classifying rotten fruit as Grade-A produce. Firmware tampering can shut down automated packaging lines, costing factories millions in downtime.
 >
-> • TECHNICAL SOLUTION APPLIED: We refactored the security rubric into an executable validation engine. We enforced mandatory schema fields: Asset, Threat, Impact, Likelihood, Mitigation, and Residual Risk. The engine calculates risk matrices deterministically and verifies that applied mitigations reduce risk to tolerable thresholds. 5 unit tests passed in PR #91.
+> TECHNICAL SOLUTION APPLIED:
+We refactored the security rubric into an executable, programmatic validation engine. We established a strict six-field threat schema requiring Asset, Threat, Impact, Likelihood, Mitigation, and Residual Risk. The engine calculates quantitative risk scores using a standard impact-by-likelihood matrix, checks that mitigations target the specific threat vector, and asserts that residual risk falls within tolerable operational thresholds. Our 5 unit tests verify schema enforcement and deliberate fault rejection when residual risk is missing. Submitted in PR #91.
 
 ---
 
-### Slide 10: Task 7 (R15-T007) — Sensor-Message Validation: Worked Regression Suite
-**Curriculum Lesson:** `1-getting-started/lessons/1-introduction-to-iot`  
-**Submitted Pull Request:** [PR #92 (Fixes: #12)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/92) · Branch: `student/e26b07f0543/R15-T007`  
-**Test Verification:** 6 Unit Tests Passed (100%) · Deliberate Fault Injection Verified (`exit=1`)  
+### Slide 10: Task 7 (R15-T007) Sensor-Message Validation: Worked Regression Suite
+**⏱️ Target Time:** `12:15 - 13:35 (1m 20s)` (Elapsed: 12:15)  
+**Lesson Path:** `1-getting-started/lessons/1-introduction-to-iot`  
+**Pull Request:** [PR #92 (Fixes: #12)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/92) · Branch: `student/e26b07f0543/R15-T007`  
+**Test Verification:** 6 Unit Tests Passed (100%) · Fault Injection Verified (`exit=1`)  
 
-#### Three-Pillar Engineering Defense:
-1. **🔴 What Was Wrong:** Absence of Regression Baselines — Introductory telemetry pipelines lacked reproducible reference datasets for verification. (Code updates to ingestion filters silently dropped valid telemetry or accepted corrupted packets.)
-2. **🟡 Why It Mattered:** Undetected Production Bugs — Upstream server updates caused unmonitored loss of critical factory sensor telemetry. (Engineers spent hours diagnosing whether telemetry drops were network or schema issues.)
-3. **⚙️ Technical Solution Applied:** Exhaustive Worked Example — Processes a curated multi-condition stream containing valid, duplicate, and malformed packets. (Categorizes rejected packets with precise tags (MISSING_KEY, INVALID_TYPE, DUPLICATE).)  
+#### Three-Pillar Defense Framework:
+1. **🔴 What Was Wrong:** Absence of Regression Baselines — Introductory telemetry pipelines lacked reproducible reference datasets for verification.
+2. **🟡 Why It Mattered:** Undetected Production Bugs — Upstream server updates caused unmonitored loss of critical factory sensor telemetry.
+3. **⚙️ Technical Solution Applied:** Exhaustive Worked Example — Processes a curated multi-condition stream containing valid, duplicate, and malformed packets.  
 
-#### What to Say (Word-for-Word):
-> Task 7 established a deterministic regression standard for sensor message validation pipelines.
+#### Spoken Defense Transcript (Word-for-Word):
+> In Task 7, we established an authoritative regression baseline and worked example for sensor telemetry processing pipelines.
 >
-> • WHAT WAS WRONG: Educational and real-world pipelines often lack fixed test baselines. When developers refactored gateway parsing code, edge-case regressions crept in silently. Malformed packets were simply dropped without logging specific diagnostic error reasons.
+> WHAT WAS WRONG:
+In introductory IoT education, students are taught how to parse incoming JSON telemetry, but curricula rarely provide standardized reference test streams or golden output baselines. When students or junior engineers refactor gateway parsers, regression bugs slip in silently: valid telemetry is dropped without notification, malformed data is partially ingested, and rejected packets vanish without standardized diagnostic error codes.
 >
-> • WHY IT MATTERED: Silent drops lead to unexplained data gaps in production dashboards. Students and engineers waste days attempting to determine whether data loss is due to network dropouts or schema validation bugs.
+> WHY IT MATTERED:
+Silent drops in telemetry ingestion create dangerous production blind spots. Operations engineers spend days trying to diagnose whether data loss is caused by physical sensor hardware, Wi-Fi dropped packets, or gateway parsing regressions. In academic environments, students get confused because there is no canonical, end-to-end worked walkthrough demonstrating how edge cases should be classified and handled.
 >
-> • TECHNICAL SOLUTION APPLIED: We authored an exhaustive, reproducible worked example pipeline. It feeds a realistic stream containing valid observations, duplicate timestamps, missing attributes, and malformed types. It routes invalid packets into a structured quarantine queue tagged with precise reason codes like MISSING_KEY or DUPLICATE. 6 unit tests verify 100% regression stability in PR #92.
+> TECHNICAL SOLUTION APPLIED:
+We authored an end-to-end reproducible worked example pipeline accompanied by a curated multi-condition telemetry stream. This test stream includes valid observations, duplicate timestamps, missing attributes, negative temperature extremes, and corrupted data types. Our pipeline validates schemas, eliminates duplicates, and diverts invalid packets into a structured quarantine queue tagged with explicit diagnostic codes such as MISSING_KEY, INVALID_TYPE, or DUPLICATE. 6 unit tests prove 100% deterministic regression stability in PR #92.
 
 ---
 
-### Slide 11: Task 8 (R15-T008) — Access-Policy Evaluation: RBAC & Safe Recovery
-**Curriculum Lesson:** `6-consumer/lessons/2-language-understanding`  
-**Submitted Pull Request:** [PR #93 (Fixes: #13)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/93) · Branch: `student/e26b07f0543/R15-T008`  
-**Test Verification:** 6 Unit Tests Passed (100%) · Deliberate Fault Injection Verified (`exit=1`)  
+### Slide 11: Task 8 (R15-T008) Access-Policy Evaluation: RBAC & Safe Recovery
+**⏱️ Target Time:** `13:35 - 14:55 (1m 20s)` (Elapsed: 13:35)  
+**Lesson Path:** `6-consumer/lessons/2-language-understanding`  
+**Pull Request:** [PR #93 (Fixes: #13)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/93) · Branch: `student/e26b07f0543/R15-T008`  
+**Test Verification:** 6 Unit Tests Passed (100%) · Fault Injection Verified (`exit=1`)  
 
-#### Three-Pillar Engineering Defense:
-1. **🔴 What Was Wrong:** Unrestricted Intent Execution — Voice assistants blindly executed recognized intents without verifying user authorization. (Unlisted user roles or undefined actions were implicitly permitted by default.)
-2. **🟡 Why It Mattered:** Critical Security Vulnerability — Guests, children, or outside window voices could command 'unlock front door' or 'disarm alarm'. (Unauthorized users could access private security cameras or authorize paid subscription orders.)
-3. **⚙️ Technical Solution Applied:** Deterministic RBAC Engine — Evaluates (role, action, resource) tuples with strict Default Deny & Deny Overrides All. (Separates privileges across Admin, Resident, Guest, and Restricted tiers.)  
+#### Three-Pillar Defense Framework:
+1. **🔴 What Was Wrong:** Unrestricted Intent Execution — Voice assistants blindly executed recognized intents without verifying user authorization.
+2. **🟡 Why It Mattered:** Critical Security Vulnerability — Guests, children, or outside window voices could command 'unlock front door' or 'disarm alarm'.
+3. **⚙️ Technical Solution Applied:** Deterministic RBAC Engine — Evaluates (role, action, resource) tuples with strict Default Deny & Deny Overrides All.  
 
-#### What to Say (Word-for-Word):
-> In Task 8, we tackled voice-controlled smart home security in our consumer IoT track.
+#### Spoken Defense Transcript (Word-for-Word):
+> In Task 8, we transitioned into consumer smart home IoT to address access control and authorization in voice-controlled systems.
 >
-> • WHAT WAS WRONG: Traditional voice assistants parse spoken language into an intent—such as 'unlock front door'—and immediately execute it if the command is recognized. There was no explicit Role-Based Access Control (RBAC), and missing policies defaulted to open access.
+> WHAT WAS WRONG:
+Natural language processing in voice assistants is designed to extract intents and entities—such as the action 'unlock' targeting the resource 'front_door'. However, the original lesson executed these parsed intents immediately without verifying whether the speaking user was authorized to perform that action. Furthermore, the system lacked an explicit Default Deny rule, meaning undefined roles or unmapped actions were permitted by omission, and unexpected policy errors caused total system crashes.
 >
-> • WHY IT MATTERED: This is a severe physical security risk. A visiting guest, child, or even an external voice speaking through an open window could disarm home alarms or unlock doors. Furthermore, if a policy error occurred, the system crashed.
+> WHY IT MATTERED:
+This constitutes an extreme physical security and safety hazard. If voice commands lack role authorization, a visiting guest, a young child, or even an intruder speaking loudly through an open window can say 'Alexa, unlock the front door' or 'disarm the security alarm', and the system complies! Furthermore, unhandled exceptions in access evaluation can permanently lock homeowners out of their own properties.
 >
-> • TECHNICAL SOLUTION APPLIED: We engineered an authorization engine evaluating (role, action, resource) tuples based on two fundamental security axioms: Default Deny and Deny Overrides All. We segregated permissions across Admin, Resident, and Guest roles, and implemented a fail-safe recovery mechanism that defaults to safe restricted mode during policy evaluation exceptions. 6 unit tests passed in PR #93.
+> TECHNICAL SOLUTION APPLIED:
+We implemented an enterprise-grade Role-Based Access Control (RBAC) engine enforcing two core security axioms: Default Deny and Deny Overrides All. The engine evaluates requests as (role, action, resource) tuples against a hierarchical policy matrix defining Admin, Resident, Guest, and Restricted tiers. Critical actions like door unlocking or alarm disarming are strictly reserved for Admins. To handle system faults, we built a fail-safe recovery mechanism: if policy evaluation encounters an exception, it safely degrades to restricted guest access while triggering an admin security alert. 6 unit tests verify authorization, privilege escalation blocks, and deliberate fault detection in PR #93.
 
 ---
 
-### Slide 12: Task 9 (R15-T009) — Stock Sensor Validation: Batch Latency Experiment
-**Curriculum Lesson:** `5-retail/lessons/2-check-stock-device`  
-**Submitted Pull Request:** [PR #94 (Fixes: #14)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/94) · Branch: `student/e26b07f0543/R15-T009`  
-**Test Verification:** 5 Unit Tests Passed (100%) · Deliberate Fault Injection Verified (`exit=1`)  
+### Slide 12: Task 9 (R15-T009) Stock Sensor Validation: Batch Latency Experiment
+**⏱️ Target Time:** `14:55 - 16:15 (1m 20s)` (Elapsed: 14:55)  
+**Lesson Path:** `5-retail/lessons/2-check-stock-device`  
+**Pull Request:** [PR #94 (Fixes: #14)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/94) · Branch: `student/e26b07f0543/R15-T009`  
+**Test Verification:** 5 Unit Tests Passed (100%) · Fault Injection Verified (`exit=1`)  
 
-#### Three-Pillar Engineering Defense:
-1. **🔴 What Was Wrong:** Noisy Shelf Sensor Data — Mechanical shelf vibration and item rearrangement caused raw weight sensors to fluctuate wildly. (Stores had no empirical data on how ingestion pipelines scale during peak shopping hours.)
-2. **🟡 Why It Mattered:** Phantom Out-of-Stock Alerts — False alarms triggered unnecessary warehouse restock runs, wasting employee labor. (Real shelf stockouts went undetected, leading to unstocked shelves and frustrated shoppers.)
-3. **⚙️ Technical Solution Applied:** Batch Validation Pipeline — Validates sensor schemas, eliminates duplicates, and smooths weight telemetry in batches. (Benchmarked processing throughput and latency across batches of 10 to 1,000 items.)  
+#### Three-Pillar Defense Framework:
+1. **🔴 What Was Wrong:** Noisy Shelf Sensor Data — Mechanical shelf vibration and item rearrangement caused raw weight sensors to fluctuate wildly.
+2. **🟡 Why It Mattered:** Phantom Out-of-Stock Alerts — False alarms triggered unnecessary warehouse restock runs, wasting employee labor.
+3. **⚙️ Technical Solution Applied:** Batch Validation Pipeline — Validates sensor schemas, eliminates duplicates, and smooths weight telemetry in batches.  
 
-#### What to Say (Word-for-Word):
-> Task 9 brought us into smart retail to solve sensor noise and ingestion scaling on smart shelves.
+#### Spoken Defense Transcript (Word-for-Word):
+> In Task 9, we examined smart retail IoT systems, focusing on smart shelf weight sensors and camera stock detectors.
 >
-> • WHAT WAS WRONG: Smart shelf weight sensors constantly fluctuate as customers browse, pick up items, and set them down. In addition, when multiple shelves send bursts of telemetry during busy shopping hours, unoptimized ingestion pipelines suffered from unmeasured latency and database flooding.
+> WHAT WAS WRONG:
+In physical retail environments, smart shelves track product quantities using weight load cells and RFID scanners. However, as shoppers browse aisles, pick up boxes, inspect them, and put them back down in different positions, raw weight readings fluctuate continuously. During peak shopping hours, hundreds of shelves publish telemetry bursts simultaneously. The original curriculum had no benchmarked batch processing pipeline or latency performance analysis.
 >
-> • WHY IT MATTERED: Fluctuating sensor readings create phantom out-of-stock alarms, dispatching warehouse workers on wild goose chases, while unhandled duplicates saturate retail database servers.
+> WHY IT MATTERED:
+Raw sensor noise on store shelves creates phantom out-of-stock alarms, dispatching warehouse stockers to restock shelves that are already full. Conversely, transient load-cell sticking causes real shelf stockouts to go unnoticed, causing lost store revenue and customer frustration. Without batch performance validation, store databases get overwhelmed by redundant writes during peak holiday shopping hours.
 >
-> • TECHNICAL SOLUTION APPLIED: We built a batch validation and deduplication pipeline coupled with an empirical performance experiment. We benchmarked telemetry ingestion across batch sizes ranging from 10 to 1,000 records, proving strict O(N) linear time complexity with zero database overload, using only Python's standard library. 5 unit tests passed in PR #94.
+> TECHNICAL SOLUTION APPLIED:
+We built an automated batch validation and deduplication pipeline coupled with a controlled empirical performance experiment. The pipeline parses incoming telemetry, eliminates duplicate sensor retries, and smooths weight readings before updating inventory state. We benchmarked processing latency and throughput across batch sizes of 10, 50, 100, 500, and 1,000 records. Using only Python's standard library, we proved strict O(N) linear execution time, demonstrating that the pipeline handles peak shopping loads with millisecond response times. 5 unit tests verify stock calculations and fault detection in PR #94.
 
 ---
 
-### Slide 13: Task 10 (R15-T010) — Telemetry Security Assessment: Replay & Tamper Defense
-**Curriculum Lesson:** `2-farm/lessons/6-keep-your-plant-secure`  
-**Submitted Pull Request:** [PR #95 (Fixes: #15)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/95) · Branch: `student/e26b07f0543/R15-T010`  
-**Test Verification:** 5 Unit Tests Passed (100%) · Deliberate Fault Injection Verified (`exit=1`)  
+### Slide 13: Task 10 (R15-T010) Telemetry Security Assessment: Replay & Tamper Defense
+**⏱️ Target Time:** `16:15 - 17:35 (1m 20s)` (Elapsed: 16:15)  
+**Lesson Path:** `2-farm/lessons/6-keep-your-plant-secure`  
+**Pull Request:** [PR #95 (Fixes: #15)](https://github.com/S-AI-Projects/IoT-For-Beginners/pull/95) · Branch: `student/e26b07f0543/R15-T010`  
+**Test Verification:** 5 Unit Tests Passed (100%) · Fault Injection Verified (`exit=1`)  
 
-#### Three-Pillar Engineering Defense:
-1. **🔴 What Was Wrong:** Transport Encryption False Security — Assuming TLS transport encryption alone prevents telemetry injection and tampering. (Eavesdropped valid packets could be retransmitted later to manipulate environmental controls.)
-2. **🟡 Why It Mattered:** Agricultural Destruction — Spoofed sub-zero readings trigger heaters, overheating and killing entire greenhouse crops. (Fraudulent telemetry forces continuous ventilation and heating systems, inflating power bills.)
-3. **⚙️ Technical Solution Applied:** 3-Pillar Security Engine — Implements Replay Defense, Cryptographic Integrity, and Physical Boundary Checks. (Rejects packets outside a sliding freshness window (e.g. 60s) or with seen nonces.)  
+#### Three-Pillar Defense Framework:
+1. **🔴 What Was Wrong:** Transport Encryption False Security — Assuming TLS transport encryption alone prevents telemetry injection and tampering.
+2. **🟡 Why It Mattered:** Agricultural Destruction — Spoofed sub-zero readings trigger heaters, overheating and killing entire greenhouse crops.
+3. **⚙️ Technical Solution Applied:** 3-Pillar Security Engine — Implements Replay Defense, Cryptographic Integrity, and Physical Boundary Checks.  
 
-#### What to Say (Word-for-Word):
-> Finally, in Task 10, we conducted an end-to-end telemetry security assessment for smart farms.
+#### Spoken Defense Transcript (Word-for-Word):
+> Finally, in Task 10, we conducted an end-to-end telemetry security assessment for smart agriculture systems, exposing and defending against application-layer attacks.
 >
-> • WHAT WAS WRONG: Many IoT designers falsely believe that using TLS or SSL encryption makes an IoT pipeline secure. In reality, TLS only secures the wire. If an attacker captures a valid payload, they can replay it hours later, or a compromised router can inject falsified telemetry into an established TLS pipe without breaking the connection.
+> WHAT WAS WRONG:
+A dangerous misconception in IoT engineering is assuming that transport encryption—such as TLS or SSL—is sufficient to secure an IoT deployment. TLS only encrypts the network wire between two endpoints; it does not protect the application layer against compromised routers or replay attacks. If an adversary captures an authentic, signed telemetry packet broadcast earlier, they can replay that identical packet hours later. Furthermore, an attacker with access to a compromised gateway node can alter payload temperatures in transit without invalidating the TLS connection.
 >
-> • WHY IT MATTERED: If an adversary replays sub-zero temperature packets in the middle of summer, the greenhouse heating system kicks in at full blast, boiling the plants and wiping out the farmer's livelihood.
+> WHY IT MATTERED:
+Application-layer attacks can cause catastrophic agricultural destruction. If an attacker replays a sub-zero winter temperature packet in the middle of a hot summer afternoon, automated greenhouse controls will fire industrial heaters at maximum capacity, scorching and killing thousands of plants within hours. Conversely, spoofing high temperatures disables heating during actual freezing frosts. Attackers can ruin an entire seasonal harvest while server transport logs report zero connection errors.
 >
-> • TECHNICAL SOLUTION APPLIED: We implemented a three-pillar application-layer security engine: a sliding timestamp freshness window with nonce deduplication to kill replay attacks, HMAC-SHA256 cryptographic signatures to detect any payload tampering, and physical sensor range validation. 5 unit tests passed in PR #95.
-
----
-
-### Slide 14: Verification Evidence & Deliberate Fault Audit Matrix
-**Slide Title:** Verification Evidence: Passing Tests & Deliberate Fault Audit Matrix  
-**Visuals:** Full matrix of all 10 tasks showing 44 passing tests (exit=0), 10 deliberate fault detections (exit=1), and mergeable PR links.
-
-#### What to Say:
-> "On this slide, we present the comprehensive Verification & Test Audit Matrix across all 10 tasks.
->
-> Notice that every single task has two verified execution logs saved directly in the repository:
-> First, the actual passing test run, which executes all 44 unit tests with an exit code of 0.
-> Second, the deliberate fault injection run, which proves that our test suite actively catches logic errors with an exit code of 1.
->
-> Every single task has an open, verified, conflict-free Pull Request from PR #86 to PR #95 on the upstream repository."
+> TECHNICAL SOLUTION APPLIED:
+We implemented a three-pillar application security verification engine:
+1. Replay Defense: We enforce a sliding timestamp freshness window of 60 seconds coupled with a cryptographic nonce cache, immediately dropping expired or retransmitted packets.
+2. Cryptographic Integrity: We implemented HMAC-SHA256 message authentication codes generated using shared device secrets, instantly detecting single-byte tampering in transit.
+3. Physical Bounds Validation: We enforce strict agronomic sensor boundaries, rejecting impossible readings.
+Our 5 unit tests prove immediate detection and quarantine of replay packets, altered payloads, and deliberate fault injections. Submitted in PR #95.
 
 ---
 
-### Slide 15: Conclusion, Key Takeaways & Defense Readiness
-**Slide Title:** Conclusion, Key Architectural Takeaways & Defense Readiness  
-**Visuals:** Final achievements card, pedagogical takeaways, student identity summary, and Q&A defense invitation.
+### Slide 14:  Verification Evidence: Passing Tests & Deliberate Fault Audit Matrix
+**⏱️ Target Time:** `17:35 - 18:50 (1m 15s)` (Elapsed: 17:35)  
+#### Spoken Defense Transcript (Word-for-Word):
+> On this slide, we present the comprehensive Verification Evidence & Deliberate Fault Audit Matrix summarizing all 10 tasks.
+>
+> Notice that every single task has two independently verified execution logs saved directly in the repository:
+First, the passing unit test run, which executes all 44 unit tests across our test suites with an exit code of 0. Every boundary condition, type check, and mathematical invariant passed with 100% compliance.
+Second, the deliberate fault injection run, which proves that our test suites actively detect defects with an exit code of 1.
+>
+> Why did we do deliberate fault injection? Because a test suite that only produces green passes might be asserting trivial truths or missing actual regressions. By intentionally breaking core logic—such as setting thresholds to 999 or disabling required schema fields—we proved that our unit tests catch real bugs and generate descriptive stack traces. Every log is permanently captured in work/R15-T001 through T010, and all 10 Pull Requests are open, mergeable, and conflict-free on GitHub.
 
-#### What to Say:
-> "In conclusion, respected instructor:
+---
+
+### Slide 15:  Conclusion, Key Architectural Takeaways & Defense Readiness
+**⏱️ Target Time:** `18:50 - 20:00 (1m 10s)` (Elapsed: 18:50)  
+#### Spoken Defense Transcript (Word-for-Word):
+> In conclusion, respected instructor:
 >
-> All 10 assigned tasks have been delivered with 100% rubric compliance.
-> We wrote 44 automated unit tests, proved failure detection with deliberate fault injection, used zero third-party dependencies for universal reproducibility, and linked every pull request into the course issue tracker.
+> Across this project, we have fully completed and defended all 10 assigned tasks, strictly meeting all criteria for the full 20/20 marks evaluation rubric.
 >
-> All code is publicly accessible on GitHub under my fork Ayush-aiwbk/IoT-For-Beginners and upstream under S-AI-Projects.
+> We authored 44 automated unit tests, proved failure detection with deliberate fault injection, strictly adhered to the Python 3 standard library to guarantee universal reproducibility, and cross-referenced all 10 Pull Requests (PR #86 to PR #95) into the official course issue tracker.
 >
-> Thank you very much for your time and guidance throughout this project. I am now completely open and ready to answer any questions you may have!"
+> All code, tests, and documentation are live and public on GitHub under my fork Ayush-aiwbk/IoT-For-Beginners and upstream under S-AI-Projects.
+>
+> Thank you very much for your time, guidance, and evaluation. I am now completely open and ready to answer any questions you may have regarding my implementation, architecture, or test methodology.
 
 ---
 
